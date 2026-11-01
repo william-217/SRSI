@@ -652,20 +652,16 @@
 % =================================================================
 % RESUMO
 % =================================================================
-\chapter*{Resumo}
+% Optional: the page is only printed when a resumo environment is given.
 \ifdef\theabstractpt{
+\chapter*{Resumo}
 \theabstractpt
 
 \edef\cnt{\number\numexpr\resumowordcount-\value{numkeywordspt}\relax}
-                    
+
 \ifnum\cnt>250
     \ClassError{Thesis}{Your Resumo has too many words. The limit is 250, but you have written \cnt}{}
 \else\fi
-
-}{
-    \ClassError{Thesis}{Your thesis must have an Abstract in Portuguese (Resumo)}{}
-    {\color{red}\textbf{\textsc{Error:} Undefined Abstract}}
-}
 
 \vspace{3ex}
 \ifdef\thekeywordspt{
@@ -681,6 +677,7 @@
 \ClassError{Thesis}{Your thesis must have 3 to 6 keywords in Portuguese, but \arabic{numkeywordspt} \waswere{numkeywordspt} provided}{}
 \noindent\textbf{Palavras-Chave:} {\color{red}\textbf{\textsc{Error:} Undefined Keywords}}
 }
+}{}
 
 
 % =================================================================
@@ -715,9 +712,11 @@
 \noindent\textbf{Keywords:} {\color{red}\textbf{\textsc{Error:} Undefined Keywords}}
 }
 
+\ifdef\theabstractpt{
 \ifnum\value{numkeywordspt}=\value{numkeywords}\else
     \ClassError{Thesis}{Portuguese and English keywords don't match. There are \arabic{numkeywordspt} Portuguese keywords and \arabic{numkeywords} English keywords}{}
 \fi
+}{}
 
 
 % =================================================================

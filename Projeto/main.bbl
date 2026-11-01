@@ -1,0 +1,856 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{NIS2Directive}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=d0baa957acb6522d22e3251a428fe067}{%
+           family={{European Parliament and Council of the European Union}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{d0baa957acb6522d22e3251a428fe067}
+      \strng{fullhash}{d0baa957acb6522d22e3251a428fe067}
+      \strng{fullhashraw}{d0baa957acb6522d22e3251a428fe067}
+      \strng{bibnamehash}{d0baa957acb6522d22e3251a428fe067}
+      \strng{authorbibnamehash}{d0baa957acb6522d22e3251a428fe067}
+      \strng{authornamehash}{d0baa957acb6522d22e3251a428fe067}
+      \strng{authorfullhash}{d0baa957acb6522d22e3251a428fe067}
+      \strng{authorfullhashraw}{d0baa957acb6522d22e3251a428fe067}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Official Journal of the European Union, L 333, 27 December 2022, pp. 80--152}
+      \field{title}{Directive ({EU}) 2022/2555 on measures for a high common level of cybersecurity across the Union ({NIS} 2 Directive)}
+      \field{year}{2022}
+    \endentry
+    \entry{DL125_2025}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=a4f4e77f761250d0897ce60a0bad5639}{%
+           family={{Presidência do Conselho de Ministros}},
+           familyi={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{a4f4e77f761250d0897ce60a0bad5639}
+      \strng{fullhash}{a4f4e77f761250d0897ce60a0bad5639}
+      \strng{fullhashraw}{a4f4e77f761250d0897ce60a0bad5639}
+      \strng{bibnamehash}{a4f4e77f761250d0897ce60a0bad5639}
+      \strng{authorbibnamehash}{a4f4e77f761250d0897ce60a0bad5639}
+      \strng{authornamehash}{a4f4e77f761250d0897ce60a0bad5639}
+      \strng{authorfullhash}{a4f4e77f761250d0897ce60a0bad5639}
+      \strng{authorfullhashraw}{a4f4e77f761250d0897ce60a0bad5639}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Diário da República, 1.\textsuperscript{a} série}
+      \field{title}{Decreto-Lei n.\textsuperscript{o} 125/2025, de 4 de dezembro: Aprova o regime jurídico da cibersegurança, transpondo a Diretiva ({UE}) 2022/2555}
+      \field{year}{2025}
+    \endentry
+    \entry{IEC62443}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=1bfbc8812fd493bd4a6c196b196d1291}{%
+           family={{International Electrotechnical Commission}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Geneva}%
+      }
+      \list{organization}{1}{%
+        {IEC}%
+      }
+      \strng{namehash}{1bfbc8812fd493bd4a6c196b196d1291}
+      \strng{fullhash}{1bfbc8812fd493bd4a6c196b196d1291}
+      \strng{fullhashraw}{1bfbc8812fd493bd4a6c196b196d1291}
+      \strng{bibnamehash}{1bfbc8812fd493bd4a6c196b196d1291}
+      \strng{authorbibnamehash}{1bfbc8812fd493bd4a6c196b196d1291}
+      \strng{authornamehash}{1bfbc8812fd493bd4a6c196b196d1291}
+      \strng{authorfullhash}{1bfbc8812fd493bd4a6c196b196d1291}
+      \strng{authorfullhashraw}{1bfbc8812fd493bd4a6c196b196d1291}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{endyear}{2024}
+      \field{title}{{IEC} 62443: Security for Industrial Automation and Control Systems (series)}
+      \field{year}{2009}
+      \field{enddateera}{ce}
+      \field{dateera}{ce}
+    \endentry
+    \entry{ISO27001}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=7058e4bd76f877c52b621c942b30613c}{%
+           family={{International Organization for Standardization}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Geneva}%
+      }
+      \list{organization}{1}{%
+        {ISO}%
+      }
+      \strng{namehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{fullhash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{fullhashraw}{7058e4bd76f877c52b621c942b30613c}
+      \strng{bibnamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorbibnamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authornamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorfullhash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorfullhashraw}{7058e4bd76f877c52b621c942b30613c}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{ISO/IEC} 27001:2022 Information security, cybersecurity and privacy protection: Information security management systems: Requirements}
+      \field{year}{2022}
+    \endentry
+    \entry{NISTCSF2}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=ef9cb61878e61d434507444346b29d1a}{%
+           family={{National Institute of Standards and Technology}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \list{institution}{2}{%
+        {National Institute of Standards}%
+        {Technology}%
+      }
+      \list{location}{1}{%
+        {Gaithersburg, MD}%
+      }
+      \strng{namehash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{fullhash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{fullhashraw}{ef9cb61878e61d434507444346b29d1a}
+      \strng{bibnamehash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{authorbibnamehash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{authornamehash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{authorfullhash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{authorfullhashraw}{ef9cb61878e61d434507444346b29d1a}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{number}{CSWP 29}
+      \field{title}{The {NIST} Cybersecurity Framework ({CSF}) 2.0}
+      \field{type}{NIST Cybersecurity White Paper}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.6028/NIST.CSWP.29
+      \endverb
+    \endentry
+    \entry{NIST80053}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=55df19b805814d9a767a0a0eff590185}{%
+           family={{Joint Task Force}},
+           familyi={J\bibinitperiod}}}%
+      }
+      \list{institution}{2}{%
+        {National Institute of Standards}%
+        {Technology}%
+      }
+      \list{location}{1}{%
+        {Gaithersburg, MD}%
+      }
+      \strng{namehash}{55df19b805814d9a767a0a0eff590185}
+      \strng{fullhash}{55df19b805814d9a767a0a0eff590185}
+      \strng{fullhashraw}{55df19b805814d9a767a0a0eff590185}
+      \strng{bibnamehash}{55df19b805814d9a767a0a0eff590185}
+      \strng{authorbibnamehash}{55df19b805814d9a767a0a0eff590185}
+      \strng{authornamehash}{55df19b805814d9a767a0a0eff590185}
+      \strng{authorfullhash}{55df19b805814d9a767a0a0eff590185}
+      \strng{authorfullhashraw}{55df19b805814d9a767a0a0eff590185}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{number}{800-53 Rev. 5}
+      \field{title}{Security and Privacy Controls for Information Systems and Organizations}
+      \field{type}{NIST Special Publication}
+      \field{year}{2020}
+      \verb{doi}
+      \verb 10.6028/NIST.SP.800-53r5
+      \endverb
+    \endentry
+    \entry{Kitchenham2007}{report}{}{}
+      \name{author}{2}{}{%
+        {{hash=19919e365e4f12f6028593c952a9bacf}{%
+           family={Kitchenham},
+           familyi={K\bibinitperiod},
+           given={Barbara},
+           giveni={B\bibinitperiod}}}%
+        {{hash=e3aec3b248f01d4d14bbd3f116591257}{%
+           family={Charters},
+           familyi={C\bibinitperiod},
+           given={Stuart},
+           giveni={S\bibinitperiod}}}%
+      }
+      \list{institution}{2}{%
+        {Keele University}%
+        {Durham University}%
+      }
+      \strng{namehash}{bfd5bed68d4e3feb5cdc7e00ae82b588}
+      \strng{fullhash}{bfd5bed68d4e3feb5cdc7e00ae82b588}
+      \strng{fullhashraw}{bfd5bed68d4e3feb5cdc7e00ae82b588}
+      \strng{bibnamehash}{bfd5bed68d4e3feb5cdc7e00ae82b588}
+      \strng{authorbibnamehash}{bfd5bed68d4e3feb5cdc7e00ae82b588}
+      \strng{authornamehash}{bfd5bed68d4e3feb5cdc7e00ae82b588}
+      \strng{authorfullhash}{bfd5bed68d4e3feb5cdc7e00ae82b588}
+      \strng{authorfullhashraw}{bfd5bed68d4e3feb5cdc7e00ae82b588}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{number}{EBSE-2007-01}
+      \field{title}{Guidelines for Performing Systematic Literature Reviews in Software Engineering}
+      \field{type}{Technical Report}
+      \field{year}{2007}
+    \endentry
+    \entry{Petticrew2006}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=d07f78cf6f8b40468e412e5f9ff6ebb7}{%
+           family={Petticrew},
+           familyi={P\bibinitperiod},
+           given={Mark},
+           giveni={M\bibinitperiod}}}%
+        {{hash=8f9eb20320622fc892264303eafa7287}{%
+           family={Roberts},
+           familyi={R\bibinitperiod},
+           given={Helen},
+           giveni={H\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Oxford}%
+      }
+      \list{publisher}{1}{%
+        {Blackwell Publishing}%
+      }
+      \strng{namehash}{bc214c32808b64d7a4287ccb404bca81}
+      \strng{fullhash}{bc214c32808b64d7a4287ccb404bca81}
+      \strng{fullhashraw}{bc214c32808b64d7a4287ccb404bca81}
+      \strng{bibnamehash}{bc214c32808b64d7a4287ccb404bca81}
+      \strng{authorbibnamehash}{bc214c32808b64d7a4287ccb404bca81}
+      \strng{authornamehash}{bc214c32808b64d7a4287ccb404bca81}
+      \strng{authorfullhash}{bc214c32808b64d7a4287ccb404bca81}
+      \strng{authorfullhashraw}{bc214c32808b64d7a4287ccb404bca81}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Systematic Reviews in the Social Sciences: A Practical Guide}
+      \field{year}{2006}
+      \verb{doi}
+      \verb 10.1002/9780470754887
+      \endverb
+    \endentry
+    \entry{Parsifal}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=e11a1f92edc676742ea86270808452b0}{%
+           family={{Parsifal}},
+           familyi={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{e11a1f92edc676742ea86270808452b0}
+      \strng{fullhash}{e11a1f92edc676742ea86270808452b0}
+      \strng{fullhashraw}{e11a1f92edc676742ea86270808452b0}
+      \strng{bibnamehash}{e11a1f92edc676742ea86270808452b0}
+      \strng{authorbibnamehash}{e11a1f92edc676742ea86270808452b0}
+      \strng{authornamehash}{e11a1f92edc676742ea86270808452b0}
+      \strng{authorfullhash}{e11a1f92edc676742ea86270808452b0}
+      \strng{authorfullhashraw}{e11a1f92edc676742ea86270808452b0}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Parsifal: Online tool for systematic literature reviews}
+      \field{urlday}{22}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://parsif.al
+      \endverb
+      \verb{url}
+      \verb https://parsif.al
+      \endverb
+    \endentry
+    \entry{Page2021}{article}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{6}{}{%
+        {{hash=016b86afb0a98379bf77b3f074f34761}{%
+           family={Page},
+           familyi={P\bibinitperiod},
+           given={Matthew\bibnamedelima J.},
+           giveni={M\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=8c647eae0c93ec008ebe092eb144eeee}{%
+           family={McKenzie},
+           familyi={M\bibinitperiod},
+           given={Joanne\bibnamedelima E.},
+           giveni={J\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=c342b2f9e98d8bcaabcbd5ec10522ad4}{%
+           family={Bossuyt},
+           familyi={B\bibinitperiod},
+           given={Patrick\bibnamedelima M.},
+           giveni={P\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=fa885033d820893c45692b99c8b4bbc6}{%
+           family={Boutron},
+           familyi={B\bibinitperiod},
+           given={Isabelle},
+           giveni={I\bibinitperiod}}}%
+        {{hash=8fd2430e75c6bb84661c811e408f6377}{%
+           family={Hoffmann},
+           familyi={H\bibinitperiod},
+           given={Tammy\bibnamedelima C.},
+           giveni={T\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=9da5818ae381747539d8a98ecf2d13b1}{%
+           family={Mulrow},
+           familyi={M\bibinitperiod},
+           given={Cynthia\bibnamedelima D.},
+           giveni={C\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+      }
+      \strng{namehash}{69c1efa4f6ab0deea3df12876fea0709}
+      \strng{fullhash}{e3ee521ca9059aa5e26e1f89c3e1b8e4}
+      \strng{fullhashraw}{e3ee521ca9059aa5e26e1f89c3e1b8e4}
+      \strng{bibnamehash}{e3ee521ca9059aa5e26e1f89c3e1b8e4}
+      \strng{authorbibnamehash}{e3ee521ca9059aa5e26e1f89c3e1b8e4}
+      \strng{authornamehash}{69c1efa4f6ab0deea3df12876fea0709}
+      \strng{authorfullhash}{e3ee521ca9059aa5e26e1f89c3e1b8e4}
+      \strng{authorfullhashraw}{e3ee521ca9059aa5e26e1f89c3e1b8e4}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{BMJ}
+      \field{title}{The {PRISMA} 2020 statement: an updated guideline for reporting systematic reviews}
+      \field{volume}{372}
+      \field{year}{2021}
+      \field{pages}{n71}
+      \range{pages}{-1}
+      \verb{doi}
+      \verb 10.1136/bmj.n71
+      \endverb
+    \endentry
+    \entry{Keshav2007}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=2cdf26ef057774a004db658079b003a8}{%
+           family={Keshav},
+           familyi={K\bibinitperiod},
+           given={Srinivasan},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{2cdf26ef057774a004db658079b003a8}
+      \strng{fullhash}{2cdf26ef057774a004db658079b003a8}
+      \strng{fullhashraw}{2cdf26ef057774a004db658079b003a8}
+      \strng{bibnamehash}{2cdf26ef057774a004db658079b003a8}
+      \strng{authorbibnamehash}{2cdf26ef057774a004db658079b003a8}
+      \strng{authornamehash}{2cdf26ef057774a004db658079b003a8}
+      \strng{authorfullhash}{2cdf26ef057774a004db658079b003a8}
+      \strng{authorfullhashraw}{2cdf26ef057774a004db658079b003a8}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{ACM SIGCOMM Computer Communication Review}
+      \field{number}{3}
+      \field{title}{How to Read a Paper}
+      \field{volume}{37}
+      \field{year}{2007}
+      \field{pages}{83\bibrangedash 84}
+      \range{pages}{2}
+      \verb{doi}
+      \verb 10.1145/1273445.1273458
+      \endverb
+    \endentry
+    \entry{iotvs_review}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=170d9f32a5458d0804e3fdb44af1344b}{%
+           family={Moyo},
+           familyi={M\bibinitperiod},
+           given={Josphat},
+           giveni={J\bibinitperiod}}}%
+        {{hash=0059b56fe8bd669371b89307e3bbcbcd}{%
+           family={Niekerk},
+           familyi={N\bibinitperiod},
+           given={Brett},
+           giveni={B\bibinitperiod},
+           prefix={van},
+           prefixi={v\bibinitperiod}}}%
+        {{hash=631bf6a006cea25aa10fb8e110bcf4db}{%
+           family={Millham},
+           familyi={M\bibinitperiod},
+           given={Richard\bibnamedelima C.},
+           giveni={R\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=4226f3b7f56f86c172ff628b8dddfc8b}{%
+           family={Aworinde},
+           familyi={A\bibinitperiod},
+           given={Halleluyah\bibnamedelima Oluwatobi},
+           giveni={H\bibinitperiod\bibinitdelim O\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {MDPI}%
+      }
+      \strng{namehash}{f6f11920d78dc405337300dba65ccb45}
+      \strng{fullhash}{48a497adcda7b0cb50e5d559d219cb74}
+      \strng{fullhashraw}{48a497adcda7b0cb50e5d559d219cb74}
+      \strng{bibnamehash}{48a497adcda7b0cb50e5d559d219cb74}
+      \strng{authorbibnamehash}{48a497adcda7b0cb50e5d559d219cb74}
+      \strng{authornamehash}{f6f11920d78dc405337300dba65ccb45}
+      \strng{authorfullhash}{48a497adcda7b0cb50e5d559d219cb74}
+      \strng{authorfullhashraw}{48a497adcda7b0cb50e5d559d219cb74}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Sensor and Actuator Networks}
+      \field{number}{4}
+      \field{title}{Security Challenges and Mitigation Strategies in {IoT}-Enabled Video Surveillance Systems: A Systematic Review}
+      \field{volume}{15}
+      \field{year}{2026}
+      \field{pages}{61}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3390/jsan15040061
+      \endverb
+    \endentry
+    \entry{cyberattacks_vs}{incollection}{}{}
+      \name{author}{2}{}{%
+        {{hash=e09b6d7f7e9204d2b0f2eaaefe07436c}{%
+           family={Thamer},
+           familyi={T\bibinitperiod},
+           given={Nora},
+           giveni={N\bibinitperiod}}}%
+        {{hash=917c0c067bb92212f6857da55eca70f9}{%
+           family={Hammoudeh},
+           familyi={H\bibinitperiod},
+           given={Mohammad\bibnamedelimb Ali\bibnamedelima A.},
+           giveni={M\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Cham}%
+      }
+      \list{publisher}{1}{%
+        {Springer Nature Switzerland}%
+      }
+      \strng{namehash}{d0abc3e01976d862b39b82dab75c0bb1}
+      \strng{fullhash}{d0abc3e01976d862b39b82dab75c0bb1}
+      \strng{fullhashraw}{d0abc3e01976d862b39b82dab75c0bb1}
+      \strng{bibnamehash}{d0abc3e01976d862b39b82dab75c0bb1}
+      \strng{authorbibnamehash}{d0abc3e01976d862b39b82dab75c0bb1}
+      \strng{authornamehash}{d0abc3e01976d862b39b82dab75c0bb1}
+      \strng{authorfullhash}{d0abc3e01976d862b39b82dab75c0bb1}
+      \strng{authorfullhashraw}{d0abc3e01976d862b39b82dab75c0bb1}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{The 2nd International Conference on Innovation of Emerging Information and Communication Technology}
+      \field{series}{Signals and Communication Technology}
+      \field{title}{Cyberattacks on Video Surveillance Systems---Challenges and Privacy Issues}
+      \field{year}{2025}
+      \field{pages}{21\bibrangedash 29}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1007/978-3-031-88634-8_3
+      \endverb
+    \endentry
+    \entry{iot_assess_method}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=fd35fee34aad6020aa2ec25dae4dcf06}{%
+           family={Ivan},
+           familyi={I\bibinitperiod},
+           given={Denis},
+           giveni={D\bibinitperiod}}}%
+        {{hash=395967293f5cdbaffa2b7eeca8979e79}{%
+           family={Pavelka},
+           familyi={P\bibinitperiod},
+           given={Martin},
+           giveni={M\bibinitperiod}}}%
+        {{hash=145b7965a8811b4f426d0425ed73ee0f}{%
+           family={Helebrandt},
+           familyi={H\bibinitperiod},
+           given={Pavol},
+           giveni={P\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{34e8ed692a9094f76f7807f9ae5bc133}
+      \strng{fullhash}{34e8ed692a9094f76f7807f9ae5bc133}
+      \strng{fullhashraw}{34e8ed692a9094f76f7807f9ae5bc133}
+      \strng{bibnamehash}{34e8ed692a9094f76f7807f9ae5bc133}
+      \strng{authorbibnamehash}{34e8ed692a9094f76f7807f9ae5bc133}
+      \strng{authornamehash}{34e8ed692a9094f76f7807f9ae5bc133}
+      \strng{authorfullhash}{34e8ed692a9094f76f7807f9ae5bc133}
+      \strng{authorfullhashraw}{34e8ed692a9094f76f7807f9ae5bc133}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2025 Communication and Information Technologies (KIT)}
+      \field{title}{Methodology for the Security Assessment of {IoT} Devices}
+      \field{year}{2025}
+      \field{pages}{1\bibrangedash 9}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1109/KIT67756.2025.11205439
+      \endverb
+    \endentry
+    \entry{rt_detect_cp}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=f8efdd435cd45975190a188bd5c07266}{%
+           family={Hazarika},
+           familyi={H\bibinitperiod},
+           given={Anakhi},
+           giveni={A\bibinitperiod}}}%
+        {{hash=59a2300f1b78d4059089e056718fa582}{%
+           family={Choudhury},
+           familyi={C\bibinitperiod},
+           given={Nikumani},
+           giveni={N\bibinitperiod}}}%
+        {{hash=4c0680f90ff1fc49345832d1f5ca90a8}{%
+           family={Shu},
+           familyi={S\bibinitperiod},
+           given={Lei},
+           giveni={L\bibinitperiod}}}%
+        {{hash=30609c4029c8f1c8b8f9984900f0919f}{%
+           family={Su},
+           familyi={S\bibinitperiod},
+           given={Qin},
+           giveni={Q\bibinitperiod}}}%
+      }
+      \strng{namehash}{277ebc30008fe7fea7469b88bfbb4f09}
+      \strng{fullhash}{df53c451715b907c644bb2330b4623aa}
+      \strng{fullhashraw}{df53c451715b907c644bb2330b4623aa}
+      \strng{bibnamehash}{df53c451715b907c644bb2330b4623aa}
+      \strng{authorbibnamehash}{df53c451715b907c644bb2330b4623aa}
+      \strng{authornamehash}{277ebc30008fe7fea7469b88bfbb4f09}
+      \strng{authorfullhash}{df53c451715b907c644bb2330b4623aa}
+      \strng{authorfullhashraw}{df53c451715b907c644bb2330b4623aa}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Industrial Cyber-Physical Systems}
+      \field{title}{Real-Time Detection of Cyber-Physical Attacks on Smart-{IP}-Camera Using Network and Telemetry Data}
+      \field{volume}{3}
+      \field{year}{2025}
+      \field{pages}{251\bibrangedash 261}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1109/TICPS.2025.3544128
+      \endverb
+    \endentry
+    \entry{securing_ipcam}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=49f87ffa155317342a5d8a9a87287891}{%
+           family={Aranzazu-Suescun},
+           familyi={A\bibinithyphendelim S\bibinitperiod},
+           given={Catalina},
+           giveni={C\bibinitperiod}}}%
+        {{hash=138fdfd3cf53ee06e8a692b21b263be4}{%
+           family={Zapata-Rivera},
+           familyi={Z\bibinithyphendelim R\bibinitperiod},
+           given={Luis\bibnamedelima Felipe},
+           giveni={L\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+      }
+      \strng{namehash}{13ccfeaa56890bf8ea551fba530fcf25}
+      \strng{fullhash}{13ccfeaa56890bf8ea551fba530fcf25}
+      \strng{fullhashraw}{13ccfeaa56890bf8ea551fba530fcf25}
+      \strng{bibnamehash}{13ccfeaa56890bf8ea551fba530fcf25}
+      \strng{authorbibnamehash}{13ccfeaa56890bf8ea551fba530fcf25}
+      \strng{authornamehash}{13ccfeaa56890bf8ea551fba530fcf25}
+      \strng{authorfullhash}{13ccfeaa56890bf8ea551fba530fcf25}
+      \strng{authorfullhashraw}{13ccfeaa56890bf8ea551fba530fcf25}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Internet of Things Journal}
+      \field{number}{24}
+      \field{title}{Methodology for Securing {IoT} {IP}-Based Camera Systems}
+      \field{volume}{12}
+      \field{year}{2025}
+      \field{pages}{52194\bibrangedash 52206}
+      \range{pages}{13}
+      \verb{doi}
+      \verb 10.1109/JIOT.2025.3621622
+      \endverb
+    \endentry
+    \entry{rtsp_uz}{inproceedings}{}{}
+      \name{author}{5}{}{%
+        {{hash=1c4251c4a59346b83b2482b1c5b6d158}{%
+           family={Zaynitdinovna},
+           familyi={Z\bibinitperiod},
+           given={Khodjimuratova\bibnamedelima Zukhra},
+           giveni={K\bibinitperiod\bibinitdelim Z\bibinitperiod}}}%
+        {{hash=d1bb500c814fe1d4e0339f902bb1dc6c}{%
+           family={Shokhrukh},
+           familyi={S\bibinitperiod},
+           given={Abdivakhobov},
+           giveni={A\bibinitperiod}}}%
+        {{hash=6488fd380eade050aefcef8098eb902d}{%
+           family={Ugli},
+           familyi={U\bibinitperiod},
+           given={Isakulov\bibnamedelimb Tulkin\bibnamedelima Makhmud},
+           giveni={I\bibinitperiod\bibinitdelim T\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=e4a4c5071e32a97730b0a6244a3e4fc0}{%
+           family={Oripovna},
+           familyi={O\bibinitperiod},
+           given={Qo{‘}ysinova\bibnamedelima Fazilat},
+           giveni={Q\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+        {{hash=b4579945e38de0630c3e4f78204a1816}{%
+           family={Akmadjanovich},
+           familyi={A\bibinitperiod},
+           given={Kazakbayev\bibnamedelima Akbar},
+           giveni={K\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{d96a3fbd0a1d19d976f4a94c84baa88c}
+      \strng{fullhash}{ab73c5f6716efb252c3d4fb54dd8072f}
+      \strng{fullhashraw}{ab73c5f6716efb252c3d4fb54dd8072f}
+      \strng{bibnamehash}{ab73c5f6716efb252c3d4fb54dd8072f}
+      \strng{authorbibnamehash}{ab73c5f6716efb252c3d4fb54dd8072f}
+      \strng{authornamehash}{d96a3fbd0a1d19d976f4a94c84baa88c}
+      \strng{authorfullhash}{ab73c5f6716efb252c3d4fb54dd8072f}
+      \strng{authorfullhashraw}{ab73c5f6716efb252c3d4fb54dd8072f}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2026 International Conference on Intelligent and Sustainable AI Systems (ICOSAAS)}
+      \field{title}{Analysis of {RTSP} Protocol Security Vulnerabilities in Smart Home Devices in {Uzbekistan} and Comparison of Protection Methods}
+      \field{year}{2026}
+      \field{pages}{540\bibrangedash 543}
+      \range{pages}{4}
+      \verb{doi}
+      \verb 10.1109/ICOSAAS68663.2026.11648493
+      \endverb
+    \endentry
+    \entry{china_regulation}{inproceedings}{}{}
+      \name{author}{5}{}{%
+        {{hash=b9eddd42954c0ebdb60c8da23504746a}{%
+           family={Bernot},
+           familyi={B\bibinitperiod},
+           given={Ausma},
+           giveni={A\bibinitperiod}}}%
+        {{hash=59d9ec9d50e752840e1b1bdda4737cec}{%
+           family={Arif\bibnamedelima Khan},
+           familyi={A\bibinitperiod\bibinitdelim K\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=0195d0bb5f0bb17591691d9a4de944b7}{%
+           family={Shahzad},
+           familyi={S\bibinitperiod},
+           given={Khurram},
+           giveni={K\bibinitperiod}}}%
+        {{hash=78dc275eacc66b094cf50153833e3373}{%
+           family={Karakaya},
+           familyi={K\bibinitperiod},
+           given={Mert},
+           giveni={M\bibinitperiod}}}%
+        {{hash=732f5c1943ea1fd128101400b93e9ab3}{%
+           family={Healy},
+           familyi={H\bibinitperiod},
+           given={Conor},
+           giveni={C\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{2c63d31177adc92f57f4351a9f49d9c1}
+      \strng{fullhash}{8b33042a9af8ef1b7d0af59ee6b1c15b}
+      \strng{fullhashraw}{8b33042a9af8ef1b7d0af59ee6b1c15b}
+      \strng{bibnamehash}{8b33042a9af8ef1b7d0af59ee6b1c15b}
+      \strng{authorbibnamehash}{8b33042a9af8ef1b7d0af59ee6b1c15b}
+      \strng{authornamehash}{2c63d31177adc92f57f4351a9f49d9c1}
+      \strng{authorfullhash}{8b33042a9af8ef1b7d0af59ee6b1c15b}
+      \strng{authorfullhashraw}{8b33042a9af8ef1b7d0af59ee6b1c15b}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2025 17th International Conference on Cyber Conflict: The Next Step (CyCon)}
+      \field{title}{Towards Technology-Based Regulation of {China}-Made {IoT} Surveillance {IP} Cameras: The Case Study of {Australia}}
+      \field{year}{2025}
+      \field{pages}{1\bibrangedash 10}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.23919/CyCon65856.2025.11103588
+      \endverb
+    \endentry
+    \entry{camveil}{inproceedings}{}{}
+      \name{author}{6}{}{%
+        {{hash=6854801b582b60ba0d2566de29029947}{%
+           family={Ma},
+           familyi={M\bibinitperiod},
+           given={Fuchen},
+           giveni={F\bibinitperiod}}}%
+        {{hash=ff2311d5e9e77002d9a0dac137f72915}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Yuqiao},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=b1967d403ad6b5145b358467488b2d5e}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Yuanliang},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=681d302b5cbc41b23189ea9eeea98f72}{%
+           family={Zhao},
+           familyi={Z\bibinitperiod},
+           given={Yanyang},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=b240c653612b8157a41dd4282347398a}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Ting},
+           giveni={T\bibinitperiod}}}%
+        {{hash=c000f2d686c6fa4b94d8431f81320b45}{%
+           family={Jiang},
+           familyi={J\bibinitperiod},
+           given={Yu},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{804c732d6783236e33b358497d37bde9}
+      \strng{fullhash}{264106594a95be1b19a6494f344f6153}
+      \strng{fullhashraw}{264106594a95be1b19a6494f344f6153}
+      \strng{bibnamehash}{264106594a95be1b19a6494f344f6153}
+      \strng{authorbibnamehash}{264106594a95be1b19a6494f344f6153}
+      \strng{authornamehash}{804c732d6783236e33b358497d37bde9}
+      \strng{authorfullhash}{264106594a95be1b19a6494f344f6153}
+      \strng{authorfullhashraw}{264106594a95be1b19a6494f344f6153}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2026 IEEE Symposium on Security and Privacy (SP)}
+      \field{title}{Camveil: Unveiling Security Camera Vulnerabilities Through Multi-Protocol Coordinated Fuzzing}
+      \field{year}{2026}
+      \field{pages}{2834\bibrangedash 2849}
+      \range{pages}{16}
+      \verb{doi}
+      \verb 10.1109/SP63933.2026.00002
+      \endverb
+    \endentry
+    \entry{smarthome_pentest}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=885d70bb073801de21106f2af08da3cb}{%
+           family={K},
+           familyi={K\bibinitperiod},
+           given={Dhatchana},
+           giveni={D\bibinitperiod}}}%
+        {{hash=f8eed8c0065c97f535e6c6e53dee00d3}{%
+           family={Darsan},
+           familyi={D\bibinitperiod},
+           given={Ayusha},
+           giveni={A\bibinitperiod}}}%
+        {{hash=e6a5d4f7bb96b30025015b32099ff513}{%
+           family={Nivetha},
+           familyi={N\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{3e557e71f60135b62da88f519ecb919d}
+      \strng{fullhash}{3e557e71f60135b62da88f519ecb919d}
+      \strng{fullhashraw}{3e557e71f60135b62da88f519ecb919d}
+      \strng{bibnamehash}{3e557e71f60135b62da88f519ecb919d}
+      \strng{authorbibnamehash}{3e557e71f60135b62da88f519ecb919d}
+      \strng{authornamehash}{3e557e71f60135b62da88f519ecb919d}
+      \strng{authorfullhash}{3e557e71f60135b62da88f519ecb919d}
+      \strng{authorfullhashraw}{3e557e71f60135b62da88f519ecb919d}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2026 Second International Conference on Multi-Agent Systems for Collaborative Intelligence (ICMSCI)}
+      \field{title}{Assessment of Network and Application Level Security Vulnerabilities in Smart Home {IoT} Devices using Pentesting Methods}
+      \field{year}{2026}
+      \field{pages}{1417\bibrangedash 1422}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.1109/ICMSCI67830.2026.11469568
+      \endverb
+    \endentry
+    \entry{vision_wifi}{article}{}{}
+      \name{author}{6}{}{%
+        {{hash=29aaf05cd5669568163c0bd855e263a3}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Jianwei},
+           giveni={J\bibinitperiod}}}%
+        {{hash=28467d6f5a5144d5a1dc824d316266a2}{%
+           family={Fang},
+           familyi={F\bibinitperiod},
+           given={Xinyue},
+           giveni={X\bibinitperiod}}}%
+        {{hash=3c730ad7f2a2acbe48f3595f0d4cf351}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Yike},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=e5afc0903823353747c7d04aebc4013f}{%
+           family={Yuan},
+           familyi={Y\bibinitperiod},
+           given={Jiantao},
+           giveni={J\bibinitperiod}}}%
+        {{hash=09baefa56fb9b0ca0ffe56dfd1eb6777}{%
+           family={Yu},
+           familyi={Y\bibinitperiod},
+           given={Guanding},
+           giveni={G\bibinitperiod}}}%
+        {{hash=c8544b22b1364f332ff5c6338f24b453}{%
+           family={Han},
+           familyi={H\bibinitperiod},
+           given={Jinsong},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{55e90f217638334fb20a10aa8134c665}
+      \strng{fullhash}{f6fa9b700dd7e4a4e56c71a47343eb7f}
+      \strng{fullhashraw}{f6fa9b700dd7e4a4e56c71a47343eb7f}
+      \strng{bibnamehash}{f6fa9b700dd7e4a4e56c71a47343eb7f}
+      \strng{authorbibnamehash}{f6fa9b700dd7e4a4e56c71a47343eb7f}
+      \strng{authornamehash}{55e90f217638334fb20a10aa8134c665}
+      \strng{authorfullhash}{f6fa9b700dd7e4a4e56c71a47343eb7f}
+      \strng{authorfullhashraw}{f6fa9b700dd7e4a4e56c71a47343eb7f}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Mobile Computing}
+      \field{number}{3}
+      \field{title}{Real-Time Video Forgery Detection via Vision-{WiFi} Silhouette Correspondence}
+      \field{volume}{24}
+      \field{year}{2025}
+      \field{pages}{1585\bibrangedash 1601}
+      \range{pages}{17}
+      \verb{doi}
+      \verb 10.1109/TMC.2024.3483550
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

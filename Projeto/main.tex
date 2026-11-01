@@ -1,6 +1,17 @@
+% Font expansion (microtype, loaded by the class) fails with bitmap fonts and slows
+% every compile; protrusion stays on, so the layout barely changes.
+\PassOptionsToPackage{expansion=false}{microtype}
 \documentclass{dissertation}
 %\documentclass[ibs]{dissertation}
 %\documentclass[pt]{dissertation}
+
+% Extra packages used by the State of the Art chapter.
+% Loading a package that the class already loads is harmless.
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
 
 % References File(s)
 \addbibresource{references.bib}
@@ -33,7 +44,7 @@
 {Iscte - Instituto Universitário de Lisboa}
 
 % Submission Date (Month, Year)
-\date{October}{2026}
+\date{November}{2026}
 
 % Acknowledgements -- Optional if no grants or fundings need to be listed.
 % \acknowledgements{
@@ -49,15 +60,33 @@
 % You can reference an acronym inline using \ac{...}; for the plural use \acp{...}.
 \acronyms{
     \acro{CCTV}{Closed-Circuit Television}
+    \acro{CSF}{Cybersecurity Framework}
+    \acro{CVE}{Common Vulnerabilities and Exposures}
+    \acro{CVSS}{Common Vulnerability Scoring System}
+    \acro{DoS}{Denial of Service}
+    \acro{ENISA}{European Union Agency for Cybersecurity}
+    \acro{ETSI}{European Telecommunications Standards Institute}
     \acro{GDPR}{General Data Protection Regulation}
+    \acro{HTTP}{Hypertext Transfer Protocol}
     \acro{IEC}{International Electrotechnical Commission}
     \acro{IoT}{Internet of Things}
     \acro{IP}{Internet Protocol}
+    \acro{MFA}{Multi-Factor Authentication}
+    \acro{MITM}{Man-in-the-Middle}
+    \acro{MQTT}{Message Queuing Telemetry Transport}
     \acro{NIS2}{Network and Information Security Directive 2}
     \acro{NIST}{National Institute of Standards and Technology}
+    \acro{ONVIF}{Open Network Video Interface Forum}
+    \acro{OWASP}{Open Worldwide Application Security Project}
+    \acro{PICOC}{Population, Intervention, Comparison, Outcome and Context}
+    \acro{PRISMA}{Preferred Reporting Items for Systematic Reviews and Meta-Analyses}
+    \acro{RTSP}{Real Time Streaming Protocol}
     \acro{SLR}{Systematic Literature Review}
     \acro{STRIDE}{Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege}
     \acro{TLS}{Transport Layer Security}
+    \acro{UPnP}{Universal Plug and Play}
+    \acro{VLAN}{Virtual Local Area Network}
+    \acro{VPN}{Virtual Private Network}
 }
 % =====================================================================
 
@@ -70,30 +99,19 @@
 % =====================================================================
 %                           RESUMO + ABSTRACT
 % =====================================================================
-% Resumo, em Português
-% TODO: write at the end of the project (limit of 250 words)
-\begin{resumo}
-Resumo a escrever no final do trabalho.
+% The document is written in English only, so no Portuguese resumo is given
+% (the class prints the Resumo page only when a resumo environment exists).
 
-\keyword{Câmaras IP}
-\keyword{Controlo de acessos}
-\keyword{Instalação segura}
-\keyword{Lista de verificação}
-\keyword{NIS2}
-\keyword{STRIDE}
-\end{resumo}
-
-% Abstract, in English
-% TODO: write at the end of the project (limit of 250 words, no references or links)
+% Abstract, in English (limit of 250 words, no references or links)
 \begin{abstract}
-Abstract to be written once the results of the project are available.
+Networked IP cameras and access control equipment are often installed and maintained with weak security practices, such as default credentials, flat networks, unpatched firmware and insecure remote access, which can turn the systems meant to protect a building into an entry point for attackers. Small security installers, who carry out much of this work, have little guidance that translates broad standards into concrete on-site steps, while the NIS2 Directive raises the security expectations placed on suppliers. This project, carried out with a small Portuguese security installation and maintenance company, aims to produce an evidence-based checklist for the secure installation and maintenance of this equipment. This document presents the motivation and approach of the project and the state of the art, obtained through a systematic literature review of IEEE Xplore and Scopus restricted to publications after 2024. Of the 107 records retrieved, 10 studies were included. All of them address IP cameras and none addresses electronic access control. The studies agree on a set of basic measures: removing default credentials, limiting exposed services, segmenting the network, using a VPN for remote access, keeping firmware up to date and monitoring. However, only one study gives guidance that an installer can apply directly, the effectiveness of the measures is seldom measured, and standards are rarely translated into the steps a technician performs. These gaps define the next phases of the project.
 
 \keyword{IP cameras}
 \keyword{Access control}
 \keyword{Secure installation}
 \keyword{Checklist}
 \keyword{NIS2}
-\keyword{STRIDE}
+\keyword{Systematic literature review}
 \end{abstract}
 % =====================================================================
 
@@ -121,11 +139,11 @@ This work addresses the security of that installed equipment, looking at it from
 
 Weaknesses in networked physical security equipment rarely stem from exotic attacks. More often they follow from ordinary installation and maintenance practice: factory-default credentials left unchanged, devices placed on flat networks shared with workstations and servers, firmware that is never updated after commissioning, and remote access configured for convenience rather than for security. Once a camera or a door controller is compromised, an attacker may gain visibility over the protected premises, tamper with or disable the physical protection, or use the device as a foothold for moving laterally to more valuable assets.
 
-Recent research on cyber-physical resilience highlights how the interdependence between digital and physical components makes this kind of exposure particularly relevant \parencite{Longo2025}. At the same time, the regulatory context is becoming more demanding. The \ac{NIS2} Directive, transposed in Portugal by Decree-Law 125/2025, raises the security expectations placed on organisations and on the suppliers that serve them. For a small security installer, this means that the way devices are installed, handed over and maintained is no longer only a matter of professional quality, but also something that customers and regulators may increasingly ask to see demonstrated.
+Because these devices sit at the boundary between the digital and the physical world, their compromise has consequences on both sides: a weakness in a camera or a door controller is at the same time a gap in the information system and a gap in the physical protection of the site. At the same time, the regulatory context is becoming more demanding. The \ac{NIS2} Directive \parencite{NIS2Directive}, transposed in Portugal by Decree-Law 125/2025 \parencite{DL125_2025}, raises the security expectations placed on organisations and on the suppliers that serve them. For a small security installer, this means that the way devices are installed, handed over and maintained is no longer only a matter of professional quality, but also something that customers and regulators may increasingly ask to see demonstrated.
 
 \section{Problem Statement}\label{sec:problem}
 
-Small installation and maintenance companies are typically very good at the physical and functional side of their work, such as positioning cameras, cabling and getting a system to work reliably. They seldom have the resources to maintain a dedicated cybersecurity team, and the standards that could guide them, such as those of the \ac{IEC} 62443 series, ISO/IEC 27001 and the \ac{NIST} frameworks, are broad, written for organisations and system owners, and difficult to translate into the concrete steps a technician must follow on site. As a result, secure practice depends on the individual technician's experience and awareness, and is rarely documented or verifiable.
+Small installation and maintenance companies are typically very good at the physical and functional side of their work, such as positioning cameras, cabling and getting a system to work reliably. They seldom have the resources to maintain a dedicated cybersecurity team, and the standards that could guide them, such as those of the \ac{IEC} 62443 series \parencite{IEC62443}, ISO/IEC 27001 \parencite{ISO27001} and the \ac{NIST} frameworks \parencite{NISTCSF2,NIST80053}, are broad, written for organisations and system owners, and difficult to translate into the concrete steps a technician must follow on site. As a result, secure practice depends on the individual technician's experience and awareness, and is rarely documented or verifiable.
 
 The problem addressed by this project is therefore the absence of a practical, evidence-based baseline that a small security installer can follow when installing and maintaining \ac{IP} cameras and access control equipment. Such a baseline should be grounded in the scientific literature and in recognised standards, validated against the observed behaviour of real equipment, and written in a form that technicians can use during their daily work.
 
@@ -134,11 +152,11 @@ The problem addressed by this project is therefore the absence of a practical, e
 The main objective of this work is to produce a checklist for the secure installation and maintenance of \ac{IP} cameras and access control equipment, aimed at small security installers. The project is carried out in cooperation with a small Portuguese security installation and maintenance company, which provides the practical context and a test device for the technical analysis. To reach this objective, the work follows five steps.
 
 \begin{enumerate}
-    \item \textbf{Literature review.} A \ac{SLR} following the protocol adopted in the course is carried out to identify the threats, weaknesses and good practices reported for networked physical security systems (Chapter~\ref{ch:literature_review}).
-    \item \textbf{Threat modelling.} The threats to a typical installation are identified in a structured way using the \ac{STRIDE} methodology, supported by data flow diagrams (Chapter~\ref{ch:threat_modelling}).
-    \item \textbf{Standards and controls comparison.} Relevant controls from \ac{IEC} 62443, ISO/IEC 27001 and \ac{NIST} (Cybersecurity Framework 2.0 and SP 800-53) are compared by topic, in order to select those that belong in the checklist (Chapter~\ref{ch:standards}).
-    \item \textbf{Network traffic analysis.} The network behaviour of a test device lent by the company is analysed with Wireshark on an isolated laboratory network, looking for clear-text protocols and credentials, weak \ac{TLS} configurations, discovery services and unexpected outbound connections (Chapter~\ref{ch:traffic_analysis}).
-    \item \textbf{Checklist and validation.} The findings are consolidated into a checklist covering the pre-installation, installation, handover and maintenance phases. The checklist is then reviewed with the company's technicians in a workshop, piloted on a real or past installation, and revised accordingly (Chapters~\ref{ch:checklist} and~\ref{ch:validation}).
+    \item \textbf{Literature review.} A \ac{SLR} following the protocol adopted in the course is carried out to identify the threats, weaknesses and good practices reported for networked physical security systems. This step is reported in Chapter~\ref{ch:state_of_the_art}.
+    \item \textbf{Threat modelling.} The threats to a typical installation will be identified in a structured way using the \ac{STRIDE} methodology, supported by data flow diagrams drawn in draw.io or OWASP Threat Dragon.
+    \item \textbf{Standards and controls comparison.} Relevant controls from \ac{IEC} 62443, ISO/IEC 27001 and \ac{NIST} (\ac{CSF} 2.0 and SP 800-53) will be compared by topic, in order to select those that belong in the checklist.
+    \item \textbf{Network traffic analysis.} The network behaviour of a test device lent by the company will be analysed with Wireshark on an isolated laboratory network, looking for clear-text protocols and credentials, weak \ac{TLS} configurations, discovery services and unexpected outbound connections.
+    \item \textbf{Checklist and validation.} The findings will be consolidated into a checklist covering the pre-installation, installation, handover and maintenance phases. The checklist will then be reviewed with the company's technicians in a workshop, piloted on a real or past installation, and revised accordingly.
 \end{enumerate}
 
 \noindent The combination of these steps is intended to ensure that each item of the checklist can be traced back to evidence, whether from the literature, from a recognised standard or from the observed behaviour of a device, and that the final result is usable by the people it is meant for.
@@ -149,95 +167,14 @@ The technical analysis is a case study of one or a few devices, and its results 
 
 \section{Document Structure}\label{sec:structure}
 
-The remainder of this document is organised as follows. Chapter~\ref{ch:literature_review} presents the \ac{SLR}, including its protocol, the selection process and the synthesis of the data extracted from the selected studies. Chapter~\ref{ch:threat_modelling} applies \ac{STRIDE} to a typical installation. Chapter~\ref{ch:standards} compares the selected standards and frameworks and selects the controls to be retained. Chapter~\ref{ch:traffic_analysis} describes the laboratory setup and the results of the network traffic analysis. Chapter~\ref{ch:checklist} presents the proposed checklist, and Chapter~\ref{ch:validation} reports its validation with the company's technicians. Finally, Chapter~\ref{ch:conclusions} summarises the main conclusions, the limitations of the work and directions for future research.
-
-
-
-
-
-
-
+The remainder of this document is organised as follows. Chapter~\ref{ch:state_of_the_art} presents the state of the art, obtained through an \ac{SLR}: it describes the review protocol (research questions, search string, databases, selection criteria and data extraction form), reports the selection process, synthesises the data extracted from the included studies for each research question, and identifies the gaps in the literature that the remaining steps of the project address. The threat model, the comparison of standards, the network traffic analysis, the checklist and its validation, described in Section~\ref{sec:objectives}, will be reported in the subsequent chapters of the final version of this work.
 
 
 
 % =====================================================================
-%               REMAINING CHAPTERS (TO BE DEVELOPED)
+%                           STATE OF THE ART
 % =====================================================================
-\chapter{Literature Review}\label{ch:literature_review}
-% TODO: SLR protocol, search string, databases, inclusion/exclusion criteria,
-% selection flow figure, data extraction and synthesis (pending Parsifal export).
-
-
-
-
-
-
-
-
-
-
-\chapter{Threat Modelling with STRIDE}\label{ch:threat_modelling}
-% TODO
-
-
-
-
-
-
-
-
-
-
-\chapter{Standards and Controls Comparison}\label{ch:standards}
-% TODO
-
-
-
-
-
-
-
-
-
-
-\chapter{Network Traffic Analysis}\label{ch:traffic_analysis}
-% TODO
-
-
-
-
-
-
-
-
-
-
-\chapter{Secure Installation and Maintenance Checklist}\label{ch:checklist}
-% TODO
-
-
-
-
-
-
-
-
-
-
-\chapter{Validation}\label{ch:validation}
-% TODO
-
-
-
-
-
-
-
-
-
-
-\chapter{Conclusions}\label{ch:conclusions}
-% TODO: MANDATORY chapter with the main conclusions of the work.
+\input{literature_review}
 
 \end{document}
 % =====================================================================

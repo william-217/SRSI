@@ -1,0 +1,531 @@
+% =====================================================================
+%  CHAPTER 2 -- STATE OF THE ART (SYSTEMATIC LITERATURE REVIEW)
+%  Follows the course "Protocol for systematic literature review".
+%  All numbers come from the Parsifal exports (articles.xls and
+%  data_extraction.xls). The charts are drawn with plain LaTeX rules,
+%  so no external figure files are needed.
+% =====================================================================
+
+% Selection-flow counts (Parsifal "articles" export); the figure and the text use them.
+\newcommand{\nIEEE}{68}        % imported from IEEE Xplore
+\newcommand{\nScopus}{39}      % imported from Scopus
+\newcommand{\nTotal}{107}      % = \nIEEE + \nScopus
+\newcommand{\nDup}{14}         % duplicates removed (7 IEEE, 7 Scopus)
+\newcommand{\nScreened}{93}    % records screened after duplicate removal
+\newcommand{\nExcl}{83}        % records excluded (title/abstract and full text)
+\newcommand{\nIncl}{10}        % studies included in the synthesis
+
+% ---- horizontal bar chart used by the figures of this chapter ----
+% Drawn with \rule inside a tabular (no pgfplots), so it compiles almost instantly.
+% \begin{slrbars}{length of one unit} \slrbar[colour]{label}{value} ... \end{slrbars}
+\newlength{\slrunit}
+\newenvironment{slrbars}[1]
+  {\setlength{\slrunit}{#1}\footnotesize\renewcommand{\arraystretch}{1.15}%
+   \begin{tabular}{@{}r@{\hspace{6pt}}l@{}}}
+  {\end{tabular}}
+\newcommand{\slrbar}[3][blue!45]{#2 & \textcolor{#1}{\rule[-0.35ex]{#3\slrunit}{1.6ex}}\,#3 \\}
+\newcommand{\slrmark}{$\bullet$}  % mark used in the evidence matrix
+
+\chapter{State of the Art}\label{ch:state_of_the_art}
+
+This chapter presents the state of the art on the security of \ac{IP} cameras and access control systems at installation and maintenance. It was obtained through an \ac{SLR} that follows the protocol adopted in the course, which is based on the guidelines for systematic reviews in software engineering \parencite{Kitchenham2007}: the problem and the research questions are defined first, then the search string and the databases, the selection process, and finally the data extraction and its synthesis. The review asks what the recent literature recommends for the secure installation and maintenance of these systems, and whether it gives a small installer anything practical to apply.
+
+% =====================================================================
+\section{Review Protocol}\label{sec:slr_protocol}
+
+\subsection{Problem and Research Questions}\label{sec:slr_rq}
+
+Networked \ac{IP} cameras and access control systems are often installed and maintained with weak security practices, such as default credentials, flat networks, unpatched firmware and insecure remote access. It is unclear what the current literature recommends at the installation and maintenance stage, and whether it offers practical guidance to small installers. Following the protocol, the questions are organised in a general question (what), focused questions (how) and statistical questions (how much), as shown in Table~\ref{tab:rqs}.
+
+\begin{table}[htbp]
+\centering
+\caption{Research questions of the systematic literature review.}\label{tab:rqs}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l l p{9.6cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Type} & \textbf{Question} \\
+\midrule
+RQ1 & General (what) & What is the current approach to the cybersecurity of \ac{IP} cameras and access control systems during installation and maintenance? \\
+RQ2 & Focused (how) & How are \ac{IP} cameras and access control systems attacked, and which vulnerabilities make this possible? \\
+RQ3 & Focused (how) & How are \ac{IP} cameras and access control systems secured, and through which controls and standards? \\
+RQ4 & Focused (how) & How is the security of \ac{IP} cameras and access control systems assessed, and with which methods and tools? \\
+RQ5 & Focused (how) & How should \ac{IP} cameras and access control systems be installed and maintained securely (credentials, network segmentation, firmware updates, remote access)? \\
+RQ6 & Statistical (how much) & How many publications from 2025 onwards address this topic per year? \\
+RQ7 & Statistical (how much) & Which system types are covered (\ac{IP} cameras, access control, or both)? \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The scope of the review is further delimited with the \ac{PICOC} elements \parencite{Petticrew2006} recommended by the protocol (Table~\ref{tab:picoc}).
+
+\begin{table}[htbp]
+\centering
+\caption{PICOC of the review.}\label{tab:picoc}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l p{11.6cm}@{}}
+\toprule
+\textbf{Element} & \textbf{Definition} \\
+\midrule
+Population & \ac{IP} cameras and access control systems, and the companies that install and maintain them \\
+Intervention & Security measures at installation and maintenance (hardening, segmentation, firmware updates, secure remote access, security assessment) \\
+Comparison & Different controls, standards and assessment methods compared with each other, and with default configurations \\
+Outcome & Fewer vulnerabilities and a smaller attack surface \\
+Context & Cyber-physical security; small and medium installers \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Search String and Databases}\label{sec:slr_search}
+
+The search string combines three groups of general ideas, joined by \texttt{AND}, with synonyms inside each group joined by \texttt{OR} (Table~\ref{tab:search_groups}). The first group names the systems, the second the security concern, and the third the installation and maintenance activities that are the focus of this work.
+
+\begin{table}[htbp]
+\centering
+\caption{Groups of ideas and synonyms used in the search string.}\label{tab:search_groups}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{2.8cm} p{10.4cm}@{}}
+\toprule
+\textbf{Group} & \textbf{Terms (joined by OR)} \\
+\midrule
+Devices & ``IP camera'', ``network camera'', ``IP-based camera'', ``surveillance camera'', ``security camera'', CCTV, ``video surveillance'', ``physical access control'', ``electronic access control'', ``door access'', ``access control system'' \\
+Security & ``cybersecurity'', ``cyber security'', ``information security'', ``vulnerability'', ``threat'', ``attack'', ``penetration test'', ``security assessment'', ``security risk'' \\
+Installation and maintenance & ``install'', ``commission'', ``deploy'', ``maintenance'', ``configure'', ``hardening'', ``firmware update'', ``software update'', ``patch management'', ``default password'', ``default credential'', ``remote access'', ``network segmentation'' \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The resulting string, in the Scopus syntax, is given in Listing~\ref{lst:search}. It is applied to the title, abstract and keywords, and only publications after 2024 are considered, so that the review reflects the current state of the art. The string was adapted to the IEEE Xplore syntax without changing its three groups (Listing~\ref{lst:search_ieee}); the single-word terms of the second and third groups are left unquoted in that version, and the same restriction to publications after 2024 was applied.
+
+\begin{lstlisting}[caption={Search string (Scopus syntax).},label={lst:search},basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,columns=fullflexible,keepspaces=true]
+TITLE-ABS-KEY(
+ ("IP camera" OR "network camera" OR "IP-based camera" OR "surveillance camera"
+  OR "security camera" OR CCTV OR "video surveillance" OR "physical access control"
+  OR "electronic access control" OR "door access" OR "access control system")
+ AND ("cybersecurity" OR "cyber security" OR "information security" OR "vulnerability"
+  OR "threat" OR "attack" OR "penetration test" OR "security assessment"
+  OR "security risk")
+ AND ("install" OR "commission" OR "deploy" OR "maintenance" OR "configure"
+  OR "hardening" OR "firmware update" OR "software update" OR "patch management"
+  OR "default password" OR "default credential" OR "remote access"
+  OR "network segmentation"))
+AND PUBYEAR > 2024
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Search string (IEEE Xplore syntax, publications after 2024).},label={lst:search_ieee},basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,columns=fullflexible,keepspaces=true]
+(("IP camera" OR "network camera" OR "IP-based camera" OR "surveillance camera"
+  OR "security camera" OR CCTV OR "video surveillance" OR "physical access control"
+  OR "electronic access control" OR "door access" OR "access control system")
+ AND ("cybersecurity" OR "cyber security" OR "information security" OR vulnerability
+  OR threat OR attack OR "penetration test" OR "security assessment" OR "security risk")
+ AND (install OR commission OR deploy OR maintenance OR configure OR hardening
+  OR "firmware update" OR "software update" OR "patch management"
+  OR "default password" OR "default credential" OR "remote access"
+  OR "network segmentation"))
+\end{lstlisting}
+
+Two databases were searched: IEEE Xplore and Scopus. The searches were run in October 2026 and returned \nIEEE{} records in IEEE Xplore and \nScopus{} in Scopus, for a total of \nTotal{} records. The records were exported and imported on 22 October 2026 into Parsifal \parencite{Parsifal}, the support tool recommended by the protocol, where the rest of the review was conducted.
+
+\subsection{Inclusion and Exclusion Criteria}\label{sec:slr_criteria}
+
+The criteria in Table~\ref{tab:criteria} were applied to the imported records. A study had to satisfy all inclusion criteria and none of the exclusion criteria.
+
+\begin{table}[htbp]
+\centering
+\caption{Inclusion and exclusion criteria.}\label{tab:criteria}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l p{12.2cm}@{}}
+\toprule
+\textbf{Criterion} & \textbf{Definition} \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Inclusion}} \\
+IC1 & Addresses the security of \ac{IP} cameras and video surveillance systems and/or electronic access control systems. \\
+IC2 & Covers at least one of: vulnerabilities or attacks, security controls or standards, or security assessment methods and tools. \\
+IC3 & Written in English. \\
+\addlinespace
+\multicolumn{2}{@{}l}{\textit{Exclusion}} \\
+EC1 & Cameras or access control appear only as the application of another topic, not as the system whose security is studied. \\
+EC2 & Focuses only on video analytics or artificial intelligence, or on footage privacy, with no device, network or system security. \\
+EC3 & Full text not accessible. \\
+EC4 & No installation, configuration or maintenance content. \\
+EC5 & Not aligned with any research question. \\
+EC6 & Treats \ac{IoT} or cyber-physical security generically, without cameras or access control as an explicit subject. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Selection Process}\label{sec:slr_selection}
+
+The selection followed the stages of the protocol and is summarised in Figure~\ref{fig:prisma}, drawn in the style of the \ac{PRISMA} 2020 flow diagram \parencite{Page2021}. Parsifal flagged \nDup{} records as duplicates (seven from each database), which were removed, leaving \nScreened{} records. These were first screened by title and abstract against the criteria above. The records that passed this stage were then read using the three-pass approach recommended in the protocol \parencite{Keshav2007} and filtered again with the same criteria. The screening was divided among three of the authors, each deciding on roughly a third of the records (between 30 and 32 each).
+
+In total, \nExcl{} records were excluded and \nIncl{} studies were kept for data extraction, six from IEEE Xplore and four from Scopus. Parsifal stores only the final decision for each record, together with the criterion that motivated it, so the exclusions of the two stages are reported together. The most frequent reason was EC2 (40 records): many of the retrieved papers deal with video analytics, object detection or footage privacy, and use the security vocabulary of the string without studying the security of the system itself. The remaining exclusions were due to EC5 (14), EC6 (12), EC4 (10), EC1 (6) and EC3 (1).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=black!70, rounded corners=2pt, fill=blue!6, align=center,
+              text width=4.6cm, minimum height=9mm, inner sep=4pt},
+  side/.style={draw=black!50, rounded corners=2pt, fill=gray!10, align=left,
+               text width=5.2cm, minimum height=9mm, inner sep=4pt},
+  final/.style={box, fill=blue!18, draw=black!80, very thick},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, black!70},
+  lab/.style={font=\scriptsize\bfseries, text=black!60, rotate=90, anchor=south}
+]
+  \node[box, text width=2.9cm] (ieee) {IEEE Xplore\\ \textit{n}\,=\,\nIEEE};
+  \node[box, text width=2.9cm, right=6mm of ieee] (sco) {Scopus\\ \textit{n}\,=\,\nScopus};
+  \node[box, below=9mm of $(ieee)!0.5!(sco)$] (tot) {Records identified\\ \textit{n}\,=\,\nTotal};
+  \node[box, below=9mm of tot] (dup) {Records after duplicate removal\\ \textit{n}\,=\,\nScreened};
+  \node[box, below=16mm of dup] (scr) {Records screened by title and abstract, then by full text (three-pass reading)\\ \textit{n}\,=\,\nScreened};
+  \node[final, below=16mm of scr] (inc) {Studies included in the synthesis\\ \textit{n}\,=\,\nIncl{} (IEEE Xplore 6, Scopus 4)};
+
+  \node[side, right=10mm of dup] (sdup) {Duplicates removed: \textit{n}\,=\,\nDup\\ (IEEE Xplore 7, Scopus 7)};
+  \node[side, right=10mm of scr] (sexc) {Records excluded: \textit{n}\,=\,\nExcl\\[1pt]
+     {\scriptsize EC2 video analytics, AI or privacy only: 40\\
+      EC5 not aligned with any RQ: 14\\
+      EC6 generic IoT or cyber-physical: 12\\
+      EC4 no installation or maintenance content: 10\\
+      EC1 cameras only as an application: 6\\
+      EC3 full text not accessible: 1}};
+
+  \draw[arr] (ieee.south) -- (ieee.south |- tot.north);
+  \draw[arr] (sco.south) -- (sco.south |- tot.north);
+  \draw[arr] (tot) -- (dup);
+  \draw[arr] (dup) -- (scr);
+  \draw[arr] (scr) -- (inc);
+  \draw[arr] (dup.east) -- (sdup.west);
+  \draw[arr] (scr.east) -- (sexc.west);
+
+  \node[lab] at ([xshift=-5mm]tot.west) {Identification};
+  \node[lab] at ([xshift=-5mm]$(dup.west)!0.5!(scr.west)$) {Screening};
+  \node[lab] at ([xshift=-5mm]inc.west) {Included};
+\end{tikzpicture}
+\caption{Study selection flow.}\label{fig:prisma}
+\end{figure}
+
+\subsection{Data Extraction}\label{sec:slr_extraction}
+
+For each included study, the data extraction form of Table~\ref{tab:extraction} was filled in Parsifal after reading the full text. The fields were chosen so that every research question can be answered from them, and most are closed lists so that the answers can be counted. The fields about installers are the ones that distinguish this review from a general survey of camera security: they record whether a study gives guidance an installer could act on, and which gaps it reports.
+
+\begin{table}[htbp]
+\centering
+\caption{Data extraction form and the research questions each field supports.}\label{tab:extraction}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{5.2cm} p{7cm} l@{}}
+\toprule
+\textbf{Field} & \textbf{Values} & \textbf{RQ} \\
+\midrule
+Publication venue type & Journal, conference, book chapter, other & RQ6 \\
+Study type & Experimental, case study, systematic review, survey, framework, other & RQ1 \\
+System type & \ac{IP} camera, access control, both, other & RQ7 \\
+Level of the security issue & Device/firmware, network, physical, cloud, application & RQ2 \\
+Lifecycle stage covered & Installation, configuration/commissioning, operation/maintenance & RQ5 \\
+Vulnerability categories & Credentials, authentication, exposed services, firmware, physical, other & RQ2 \\
+Specific attacks and vulnerabilities & Free text & RQ2 \\
+Control categories & Credentials, encryption, patching, hardening, segmentation, logging, remote access, physical, other & RQ3 \\
+Standards or frameworks referenced & Free text & RQ3 \\
+Assessment methods & Penetration testing, scanning, fuzzing, testbed, risk assessment, \dots & RQ4 \\
+Tools used & Free text & RQ4 \\
+Actionable guidance for installers & Yes, partial, no & RQ5 \\
+Key recommendations for installers & Free text & RQ5 \\
+Main limitations or gaps & Free text & RQ1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No formal quality assessment of the included studies was carried out. This step is optional in the protocol and was left out because of the limited time available for the project. Instead, the limitations reported by each study, or noticed while reading it, were recorded in the field \textit{main limitations or gaps} of the extraction form, and they are taken into account when the results are interpreted in Section~\ref{sec:slr_results}.
+
+% =====================================================================
+\section{Results}\label{sec:slr_results}
+
+\subsection{Overview of the Included Studies (RQ6 and RQ7)}\label{sec:slr_overview}
+
+Table~\ref{tab:included} lists the \nIncl{} studies that remained after the selection, with the identifier (S1--S10) used in the rest of this chapter.
+
+\begin{table}[htbp]
+\centering
+\caption{Included studies. ``Guidance'' is the value of the field \textit{actionable guidance for installers}.}\label{tab:included}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l p{5.9cm} l l p{2.3cm} l@{}}
+\toprule
+\textbf{ID} & \textbf{Study} & \textbf{Year} & \textbf{Venue} & \textbf{Study type} & \textbf{Guidance} \\
+\midrule
+S1 & Security challenges and mitigation strategies in IoT-enabled video surveillance \parencite{iotvs_review} & 2026 & Journal & Systematic review & Partial \\
+S2 & Cyberattacks on video surveillance systems: challenges and privacy \parencite{cyberattacks_vs} & 2025 & Book chapter & Survey or review & No \\
+S3 & Methodology for the security assessment of IoT devices \parencite{iot_assess_method} & 2025 & Conference & Other (assessment methodology) & Partial \\
+S4 & Real-time detection of cyber-physical attacks on smart IP cameras \parencite{rt_detect_cp} & 2025 & Journal & Other (detection method) & No \\
+S5 & Methodology for securing IoT IP-based camera systems \parencite{securing_ipcam} & 2025 & Journal & Framework or proposal & Partial \\
+S6 & RTSP vulnerabilities in smart home devices in Uzbekistan \parencite{rtsp_uz} & 2026 & Conference & Experimental & Yes \\
+S7 & Technology-based regulation of China-made surveillance IP cameras \parencite{china_regulation} & 2025 & Conference & Case study & Partial \\
+S8 & Camveil: multi-protocol coordinated fuzzing of security cameras \parencite{camveil} & 2026 & Conference & Experimental & No \\
+S9 & Network and application level vulnerabilities in smart home IoT devices \parencite{smarthome_pentest} & 2026 & Conference & Experimental & Partial \\
+S10 & Real-time video forgery detection via Vision-WiFi silhouette correspondence \parencite{vision_wifi} & 2025 & Journal & Framework or proposal & No \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Regarding publication venues (Figure~\ref{fig:venue_study}), five studies appeared in conference proceedings, four in journals and one as a book chapter. The studies are mostly empirical: three are experimental studies, one is a case study, two propose a framework or a method, and two others propose an assessment methodology (S3) and a detection method (S4). Only two are literature reviews, one systematic review (S1) and one survey (S2). The two reviews summarise earlier work that may overlap with the other studies, and S1 covers studies only up to July 2025, so the counts below should be read with this in mind.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.40\textwidth}
+  \centering
+  \begin{slrbars}{0.533cm}
+    \slrbar{Conference}{5}
+    \slrbar{Journal}{4}
+    \slrbar{Book chapter}{1}
+  \end{slrbars}\\[2pt]
+  {\footnotesize (a) Venue type}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.58\textwidth}
+  \centering
+  \begin{slrbars}{1.0cm}
+    \slrbar{Experimental}{3}
+    \slrbar{Framework or proposal}{2}
+    \slrbar{Other}{2}
+    \slrbar{Case study}{1}
+    \slrbar{Systematic review}{1}
+    \slrbar{Survey or review}{1}
+  \end{slrbars}\\[2pt]
+  {\footnotesize (b) Study type}
+\end{minipage}
+\caption{Venue type and study type of the included studies.}\label{fig:venue_study}
+\end{figure}
+
+The statistical questions are answered in Figure~\ref{fig:rq67}. For RQ6, the volume is small. Of the \nTotal{} records retrieved, 66 were published in 2025 and 41 in 2026; of the included studies, six are from 2025 and four from 2026. Since the searches were run in October 2026, the figures for 2026 cover only part of the year, so the drop from 2025 to 2026 should not be read as a decline of interest in the topic. Ten included studies in two years, under a search string that is deliberately focused on installation and maintenance, is nonetheless a small body of evidence.
+
+For RQ7, the result is clear-cut. All ten studies deal with \ac{IP} cameras and video surveillance, and \emph{none} addresses electronic access control, alone or together with cameras. One study additionally tests a non-camera device, a smart bulb (S9). The recent literature that matches the search string therefore says nothing about door controllers and readers, a point taken up in Section~\ref{sec:slr_discussion}.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.44\textwidth}
+  \centering
+  \begin{slrbars}{0.05cm}
+    \slrbar[blue!15]{2025, retrieved}{66}
+    \slrbar{2025, included}{6}
+    \slrbar[blue!15]{2026, retrieved}{41}
+    \slrbar{2026, included}{4}
+  \end{slrbars}\\[2pt]
+  {\footnotesize (a) RQ6: publications per year}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.54\textwidth}
+  \centering
+  \begin{slrbars}{0.25cm}
+    \slrbar{IP camera or video surveillance}{10}
+    \slrbar{Additional non-camera device}{1}
+    \slrbar{Access control only}{0}
+    \slrbar{Both cameras and access control}{0}
+  \end{slrbars}\\[2pt]
+  {\footnotesize (b) RQ7: system types covered}
+\end{minipage}
+\caption{Answers to the statistical questions RQ6 and RQ7.}\label{fig:rq67}
+\end{figure}
+
+\subsection{Attacks and Vulnerabilities (RQ2)}\label{sec:slr_rq2}
+
+Figure~\ref{fig:vulnerabilities} shows the categories of vulnerabilities reported. Weak authentication or protocols and insecure network configuration or exposed services each appear in six studies, followed by default or weak credentials and unpatched firmware (four studies each), and physical tampering (two studies). Findings that fit none of these categories, mainly attacks against the video content and generic attack types such as malware or \ac{DoS}, are grouped under ``other'' (six studies).
+
+\begin{figure}[htbp]
+\centering
+\begin{slrbars}{0.75cm}
+    \slrbar{Weak authentication or protocols}{6}
+    \slrbar{Exposed services or insecure network}{6}
+    \slrbar{Other}{6}
+    \slrbar{Default or weak credentials}{4}
+    \slrbar{Unpatched firmware or software}{4}
+    \slrbar{Physical tampering}{2}
+  \end{slrbars}
+\caption{Vulnerability categories reported in the included studies.}\label{fig:vulnerabilities}
+\end{figure}
+
+The detailed findings show that the weaknesses are mostly ordinary and recurring. The systematic review lists default credentials, insecure firmware, unencrypted video streams and weak protocol configuration among the most frequent problems \parencite{iotvs_review}. The experimental studies confirm this on real devices. In a case study of a consumer camera, the setup stage exposed plaintext credentials over an unsecured Wi-Fi network (\ac{CVSS} 7.5), debug interfaces were left reachable (\ac{CVSS} 7.8) and a static bootloader password allowed full compromise (\ac{CVSS} 9.1) \parencite{iot_assess_method}. A Shodan snapshot of one country found 1\,782 devices with port 554 open, and the study reports unauthenticated \ac{RTSP} access and default credentials as the main causes \parencite{rtsp_uz}. In a smart-home test, a camera with default credentials exposed its \ac{HTTP} and \ac{RTSP} services and allowed unauthenticated snapshots and stream interception \parencite{smarthome_pentest}. In a testbed with \ac{RTSP} and \ac{MQTT} services and no intrusion detection, one of four attacks succeeded: a \ac{MITM} attack with a rogue broker that read the \ac{MQTT} messages in clear text \parencite{securing_ipcam}.
+
+Vendor equipment is affected too. Penetration testing of cameras from three vendors showed that \ac{DoS} and \ac{MITM} attacks succeeded on all three, and that a command-injection flaw in one vendor's cameras, listed in the \ac{CVE} catalogue as CVE-2021-36260 (\ac{CVSS} 9.8), was still unpatched on more than 80\,000 cameras in 2022 because the firmware is not updated automatically \parencite{china_regulation}. Fuzzing of nine cameras from six vendors found 22 previously unknown vulnerabilities, most of them caused by missing boundary checks on \ac{RTSP} and \ac{HTTP} fields (15 of 22), with denial of service of the live video as the main impact \parencite{camveil}. Two further studies look at attacks on the content or the availability of the video, such as replacing frames or flooding a camera, and offer detection methods rather than hardening measures \parencite{vision_wifi,rt_detect_cp}.
+
+\subsection{Controls and Standards (RQ3)}\label{sec:slr_rq3}
+
+The controls discussed are summarised in Figure~\ref{fig:controls}. Firmware and patch management is by far the most frequent (eight studies), followed by encryption and secure protocols (six), and by credential management, logging and monitoring, and hardening or configuration baselines (five each). Network segmentation appears in four studies, whereas physical protection and secure remote access (\ac{VPN}, \ac{MFA}) appear in only two each. Table~\ref{tab:matrix} shows which study contributes to which vulnerability and control category. Two studies cover almost all control categories, S3 \parencite{iot_assess_method} and S5 \parencite{securing_ipcam}, while S2, S4, S7, S8 and S10 contribute to only one to three.
+
+\begin{figure}[htbp]
+\centering
+\begin{slrbars}{0.75cm}
+    \slrbar{Firmware or patch management}{8}
+    \slrbar{Encryption or secure protocols}{6}
+    \slrbar{Other}{6}
+    \slrbar{Credential management}{5}
+    \slrbar{Logging and monitoring}{5}
+    \slrbar{Hardening or configuration baseline}{5}
+    \slrbar{Network segmentation}{4}
+    \slrbar{Secure remote access}{2}
+    \slrbar{Physical protection}{2}
+  \end{slrbars}
+\caption{Control categories discussed in the included studies.}\label{fig:controls}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Evidence matrix: vulnerabilities reported and controls discussed by each included study (S1--S10, see Table~\ref{tab:included}).}\label{tab:matrix}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l *{10}{c} c@{}}
+\toprule
+\textbf{Category} & \textbf{S1} & \textbf{S2} & \textbf{S3} & \textbf{S4} & \textbf{S5} & \textbf{S6} & \textbf{S7} & \textbf{S8} & \textbf{S9} & \textbf{S10} & \textbf{Total} \\
+\midrule
+\multicolumn{12}{@{}l}{\textit{Vulnerabilities}} \\
+Weak authentication or protocols        & \slrmark &    & \slrmark &    & \slrmark & \slrmark & \slrmark &    & \slrmark &    & 6 \\
+Exposed services or insecure network    &    &    & \slrmark &    & \slrmark & \slrmark & \slrmark & \slrmark & \slrmark &    & 6 \\
+Default or weak credentials             & \slrmark &    & \slrmark &    &    & \slrmark &    &    & \slrmark &    & 4 \\
+Unpatched firmware or software          & \slrmark &    &    &    &    &    & \slrmark & \slrmark & \slrmark &    & 4 \\
+Physical tampering                      &    &    & \slrmark & \slrmark &    &    &    &    &    &    & 2 \\
+Other                                   & \slrmark & \slrmark &    & \slrmark &    &    & \slrmark & \slrmark &    & \slrmark & 6 \\
+\addlinespace
+\multicolumn{12}{@{}l}{\textit{Controls}} \\
+Firmware or patch management            & \slrmark & \slrmark & \slrmark &    & \slrmark & \slrmark & \slrmark & \slrmark & \slrmark &    & 8 \\
+Encryption or secure protocols          & \slrmark & \slrmark & \slrmark &    & \slrmark & \slrmark &    &    & \slrmark &    & 6 \\
+Credential management                   & \slrmark &    & \slrmark &    & \slrmark & \slrmark &    &    & \slrmark &    & 5 \\
+Logging and monitoring                  & \slrmark &    & \slrmark & \slrmark & \slrmark &    &    &    &    & \slrmark & 5 \\
+Hardening or configuration baseline     &    &    & \slrmark &    & \slrmark & \slrmark & \slrmark &    & \slrmark &    & 5 \\
+Network segmentation                    &    &    & \slrmark &    & \slrmark & \slrmark &    &    & \slrmark &    & 4 \\
+Secure remote access (\ac{VPN}, \ac{MFA}) &  &    & \slrmark &    &    & \slrmark &    &    &    &    & 2 \\
+Physical protection                     &    &    & \slrmark &    & \slrmark &    &    &    &    &    & 2 \\
+Other                                   & \slrmark & \slrmark &    & \slrmark & \slrmark &    & \slrmark &    &    & \slrmark & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Standards are used mostly as background. \ac{NIST} publications are cited in four studies, although in one of them only as a reference to the programme \parencite{rt_detect_cp}; \ac{OWASP} \ac{IoT} material in four; \ac{ENISA} guidance in two; ISO/IEC 27001 and \ac{IEC} 62443 in one study each; and the \ac{GDPR} in three, mainly as context. \ac{CVSS} is used in four studies to rate the severity of findings. The study that most clearly turns a standard into concrete requirements is a regulatory case study, which recommends the \ac{ETSI} EN 303 645 baseline (no universal default passwords, vulnerability disclosure and software updates) as the minimum for procured cameras \parencite{china_regulation}. The remaining studies rarely map standards to the steps a technician would perform, which supports the motivation of this work (Section~\ref{sec:problem}).
+
+\subsection{Assessment Methods and Tools (RQ4)}\label{sec:slr_rq4}
+
+Eight of the ten studies assess security experimentally (Figure~\ref{fig:assessment_tools}); the two reviews do not test anything. Testbeds or simulations are the most common setting (seven studies), followed by vulnerability scanning (five), penetration testing and risk assessment (four each), and one study each for fuzzing and static or firmware analysis. The tools reflect this: Nmap (four studies) and Wireshark (three) are the most common, followed by Kali Linux (two), and Shodan, Ettercap, BetterCap and Ghidra (one each). Two of the studies built their own tools, a multi-protocol fuzzer \parencite{camveil} and custom exploit modules \parencite{smarthome_pentest}.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.52\textwidth}
+  \centering
+  \begin{slrbars}{0.425cm}
+    \slrbar{Testbed or simulation}{7}
+    \slrbar{Vulnerability scanning}{5}
+    \slrbar{Penetration testing}{4}
+    \slrbar{Risk assessment}{4}
+    \slrbar{No testing}{2}
+    \slrbar{Fuzzing}{1}
+    \slrbar{Static or firmware analysis}{1}
+  \end{slrbars}\\[2pt]
+  {\footnotesize (a) Assessment methods}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.46\textwidth}
+  \centering
+  \begin{slrbars}{0.85cm}
+    \slrbar{Nmap}{4}
+    \slrbar{Wireshark}{3}
+    \slrbar{Kali Linux}{2}
+    \slrbar{Own tools}{2}
+    \slrbar{Shodan}{1}
+    \slrbar{Ettercap}{1}
+    \slrbar{BetterCap}{1}
+    \slrbar{Ghidra}{1}
+  \end{slrbars}\\[2pt]
+  {\footnotesize (b) Most frequent tools}
+\end{minipage}
+\caption{Assessment methods and tools named in the included studies.}\label{fig:assessment_tools}
+\end{figure}
+
+Two observations matter for the rest of this work. First, Wireshark and Nmap are the usual instruments for the kind of analysis planned for the test device (Section~\ref{sec:objectives}), so the planned method is in line with current practice. Second, the devices under test are generally few and often consumer grade: one camera \parencite{iot_assess_method}, two devices of which one is a camera \parencite{smarthome_pentest}, Raspberry Pi nodes instead of commercial cameras \parencite{securing_ipcam}, nine cameras fuzzed \parencite{camveil}, and three vendors tested remotely \parencite{china_regulation}. The results should therefore be read as indicative of the types of weakness found, which is also how the case study of this project is framed (Section~\ref{sec:scope}).
+
+\subsection{Installation and Maintenance Guidance (RQ5 and RQ1)}\label{sec:slr_rq5}
+
+The lifecycle stage and the level of the security issue are shown in Figure~\ref{fig:lifecycle_level}. Operation and maintenance is the stage most studied (seven studies), configuration or commissioning appears in four, installation in only two, and two studies do not specify a stage. Every study considers the network level, seven the device or firmware level and five the application level (including the video content), while the cloud and the physical levels are considered in two studies each. The study of a consumer camera concludes that the initial setup is the most vulnerable stage \parencite{iot_assess_method}, which is precisely the moment at which an installer is working on the device.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.50\textwidth}
+  \centering
+  \begin{slrbars}{0.37cm}
+    \slrbar{Operation or maintenance}{7}
+    \slrbar{Configuration or commissioning}{4}
+    \slrbar{Not specified}{2}
+    \slrbar{Installation}{2}
+  \end{slrbars}\\[2pt]
+  {\footnotesize (a) Lifecycle stage covered}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\textwidth}
+  \centering
+  \begin{slrbars}{0.32cm}
+    \slrbar{Network}{10}
+    \slrbar{Device or firmware}{7}
+    \slrbar{Application or AI model}{5}
+    \slrbar{Cloud or backend}{2}
+    \slrbar{Physical}{2}
+  \end{slrbars}\\[2pt]
+  {\footnotesize (b) Level of the security issue}
+\end{minipage}
+\caption{Lifecycle stage covered and level of the security issue.}\label{fig:lifecycle_level}
+\end{figure}
+
+Few studies give guidance that an installer could apply (Figure~\ref{fig:guidance}). Only one study was rated as providing actionable guidance \parencite{rtsp_uz}, five provide it partially, and four provide none. Those that provide none are the studies on attack detection, fuzzing and video forgery, and the survey of cyberattacks and privacy.
+
+\begin{figure}[htbp]
+\centering
+\begin{slrbars}{0.833cm}
+    \slrbar{Partial}{5}
+    \slrbar{No}{4}
+    \slrbar{Yes}{1}
+  \end{slrbars}
+\caption{Actionable guidance for installers in the included studies.}\label{fig:guidance}
+\end{figure}
+
+Table~\ref{tab:recommendations} consolidates the recommendations of the studies that provide guidance, grouped by theme. They agree on the basics: remove default credentials, restrict what is exposed, isolate the cameras, keep the firmware up to date and monitor. One study ranks the measures by cost and effect: changing the default password is the mandatory first step, blocking port 554 from the Internet is cheap and effective, a \ac{VPN} for remote access has a very high effect at moderate cost, and \ac{VLAN} segmentation is harder and costlier, with port closure plus \ac{VPN} judged the strongest combination \parencite{rtsp_uz}. This ranking is qualitative and the combined effect is asserted rather than measured.
+
+\begin{table}[htbp]
+\centering
+\caption{Recommendations for installers found in the included studies, by theme.}\label{tab:recommendations}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{2.7cm} p{8.6cm} p{2.4cm}@{}}
+\toprule
+\textbf{Theme} & \textbf{Recommendation} & \textbf{Studies} \\
+\midrule
+Credentials & Remove default credentials; require unique credentials per device; harden credentials as part of the configuration. & \parencite{iotvs_review,iot_assess_method,rtsp_uz,smarthome_pentest} \\
+Exposure of services & Close unused ports and verify with a scan; keep \ac{RTSP} port 554 off the Internet; disable \ac{UPnP}; avoid exposing \ac{ONVIF}, \ac{HTTP} and \ac{RTSP} to untrusted networks. & \parencite{securing_ipcam,rtsp_uz,iot_assess_method,smarthome_pentest,camveil} \\
+Network segmentation & Place cameras on a separate \ac{VLAN}, behind firewalls or gateways, or block their outbound Internet access. & \parencite{iotvs_review,iot_assess_method,securing_ipcam,rtsp_uz,smarthome_pentest} \\
+Remote access & Use a \ac{VPN} with local storage instead of opening ports to the Internet. & \parencite{iot_assess_method,rtsp_uz} \\
+Firmware and patching & Keep firmware updated and manage it actively, since updates are often manual; ask the vendor for a patching plan. & \parencite{iotvs_review,iot_assess_method,securing_ipcam,rtsp_uz,china_regulation,smarthome_pentest} \\
+Secure protocols & Require authentication and \ac{TLS} (1.2 or higher) for \ac{RTSP} and \ac{MQTT}; use WPA3 on wireless links. & \parencite{iot_assess_method,securing_ipcam,smarthome_pentest} \\
+Monitoring & Review firewall and router logs for unusual connections; log \ac{RTSP} and \ac{MQTT} access; reassess regularly. & \parencite{iot_assess_method,securing_ipcam} \\
+Physical protection & Restrict physical access; choose devices without exposed debug interfaces. & \parencite{iot_assess_method,securing_ipcam} \\
+Procurement & Choose vendors by their vulnerability and patching record and require security documentation and long-term support; follow the \ac{ETSI} EN 303 645 baseline. & \parencite{iotvs_review,iot_assess_method,securing_ipcam,china_regulation} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Answering the general question RQ1, the current approach to the cybersecurity of cameras at installation and maintenance is, in the recent literature, one of generic hygiene measures supported by assessments of a few devices. The measures are consistent across studies, but they are described at the level of principles (``keep the firmware up to date'', ``segment the network''), without procedures, verification steps or a distinction between what the installer controls and what the vendor or the customer controls.
+
+% =====================================================================
+\section{Discussion and Gaps}\label{sec:slr_discussion}
+
+The review points to five gaps, which shape the rest of this work.
+
+\begin{enumerate}
+  \item \textbf{No coverage of access control.} None of the included studies addresses electronic access control, although it is half of the scope of this project. The checklist items for access control equipment will therefore have to rely on standards and on the technical analysis carried out in the project, not on the recent literature.
+  \item \textbf{Little guidance written for installers.} Only one study offers actionable guidance, and most address manufacturers, researchers or regulators. This confirms the problem statement of Section~\ref{sec:problem}.
+  \item \textbf{Evidence from small or non-representative devices.} The experiments cover a handful of consumer-grade devices or testbeds, and few studies report evidence from real deployments \parencite{iotvs_review}.
+  \item \textbf{Effectiveness of the measures is rarely measured.} Mitigations are listed, but only seldom evaluated. One testbed study did not report a re-test after hardening, and its hardened scans still showed open services \parencite{securing_ipcam}; another evaluated only two of the mitigations it lists \parencite{smarthome_pentest}. The checklist will therefore state the reason and the verification step for each item, rather than assuming that the measure works.
+  \item \textbf{Standards are not translated into on-site steps.} Standards are cited as context but are rarely turned into steps a technician can follow. This is the gap that the comparison of standards and the checklist planned in this project address.
+\end{enumerate}
+
+Some studies were retained although they provide no guidance for installers or do not specify a lifecycle stage: four studies provide no guidance (S2, S4, S8, S10) and two do not specify a stage (S2, S8). They were kept because they meet the inclusion criteria and contribute to the answers to RQ2 to RQ4, for example on attack types, exposed services and assessment methods, and because the weaknesses they describe, such as services reachable from the network, depend on how the device is configured and operated. They are, however, the most borderline inclusions with respect to EC2 and EC4.
+
+\subsection{Threats to Validity}\label{sec:slr_threats}
+
+Several limitations affect how far the results can be generalised. Only two databases were searched, and the string depends on the chosen terms: studies that use other vocabulary (for example \ac{ONVIF} or video recorders) may have been missed. The restriction to 2025 onwards keeps the review current, but it leaves out earlier work and so produces a small corpus (\nIncl{} studies), which is why counts are reported as such and not as percentages; in addition, 2026 was only partly covered at the time of the search. Each record was screened by a single author, so borderline decisions were not systematically cross-checked. Because no quality assessment was done, all included studies carry the same weight in the synthesis, regardless of their methodological strength. The categories in the extraction form are closed lists and the assignment of a study to a category is a judgement of the authors; a different reader could classify some studies differently. Two of the studies need caution: one is a review whose coverage may overlap with the others \parencite{iotvs_review}, and another was read from a scanned document, so its numbers should be checked against the original \parencite{cyberattacks_vs}. Finally, the studies report their own results, and some of them have internal inconsistencies noted during extraction, for example in the reported percentages or the number of devices tested \parencite{rtsp_uz,smarthome_pentest}. These details are kept in the extraction data and have been taken into account when interpreting the results.
+
+\section{Chapter Summary}\label{sec:slr_summary}
+
+The review identified \nIncl{} recent studies on the security of \ac{IP} cameras and video surveillance, and none on access control. They agree on a set of basic measures (credentials, exposure of services, segmentation, remote access, firmware and monitoring), but rarely turn them into guidance an installer can follow, and rarely measure their effect. These findings feed the next steps of the project described in Section~\ref{sec:objectives}: the threats reported here are the starting point of the \ac{STRIDE} analysis, the standards cited are the candidates for the comparison of controls, the tools and methods guide the network traffic analysis, and the recommendations of Table~\ref{tab:recommendations} are the first input of the checklist.
