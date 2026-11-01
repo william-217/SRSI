@@ -40,7 +40,7 @@
 \RequirePackage{titlesec}
 \RequirePackage{enumitem}
 \RequirePackage{etoolbox}
-\RequirePackage[printonlyused]{acronym}
+\RequirePackage[printonlyused,nolist]{acronym}
 
 \RequirePackage[
     backend=biber,
@@ -652,7 +652,6 @@
 % =================================================================
 % RESUMO
 % =================================================================
-% Optional: the page is only printed when a resumo environment is given.
 \ifdef\theabstractpt{
 \chapter*{Resumo}
 \theabstractpt
@@ -737,13 +736,14 @@
 % TABLE OF CONTENTS, LIST OF FIGURES, LIST OF TABLES, AND ACRONYMS
 % =================================================================
 \tableofcontents
+\cleardoublepage\phantomsection
 \listoffigures
+\cleardoublepage\phantomsection
 \listoftables
 \cleardoublepage
 %\printglossary[type=\acronymtype, nonumberlist, nogroupskip]
 \ifdef\theacronyms
 {
-    \chapter*{\ifpt{Lista de Acr\'{o}nimos}{List of Acronyms}}
     \begin{acronym}
     \theacronyms
     \end{acronym}

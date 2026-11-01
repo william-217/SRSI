@@ -1,0 +1,39 @@
+\chapter{Introduction}\label{ch:introduction}
+
+Physical security systems have changed profoundly over the past two decades. \ac{CCTV} cameras, access control readers and controllers, intrusion panels, and fire and flood detectors were once isolated, purpose-built devices; today they are \ac{IP}-based equipment connected to the same networks as the rest of an organisation's information systems, and increasingly to the Internet for remote viewing and maintenance. Each of these devices is, in practice, a small networked computer running its own firmware, its own services and its own authentication mechanisms. The systems installed to protect a building can therefore become one of the easiest ways into it, and into the network behind it.
+
+This work addresses the security of that installed equipment, looking at it from the point of view of those who actually put it in place: the installation and maintenance companies.
+
+\section{Context and Motivation}\label{sec:context}
+
+Weaknesses in networked physical security equipment rarely stem from exotic attacks. More often they follow from ordinary installation and maintenance practice: factory-default credentials left unchanged, devices placed on flat networks shared with workstations and servers, firmware that is never updated after commissioning, and remote access configured for convenience rather than for security. Once a camera or a door controller is compromised, an attacker may gain visibility over the protected premises, tamper with or disable the physical protection, or use the device as a foothold for moving laterally to more valuable assets.
+
+Because these devices sit at the boundary between the digital and the physical world, their compromise has consequences on both sides: a weakness in a camera or a door controller is at the same time a gap in the information system and a gap in the physical protection of the site. At the same time, the regulatory context is becoming more demanding. The \ac{NIS2} Directive \parencite{NIS2Directive}, transposed in Portugal by Decree-Law 125/2025 \parencite{DL125_2025}, raises the security expectations placed on organisations and on the suppliers that serve them. For a small security installer, this means that the way devices are installed, handed over and maintained is no longer only a matter of professional quality, but also something that customers and regulators may increasingly ask to see demonstrated.
+
+\section{Problem Statement}\label{sec:problem}
+
+Small installation and maintenance companies are typically very good at the physical and functional side of their work, such as positioning cameras, cabling and getting a system to work reliably. They seldom have the resources to maintain a dedicated cybersecurity team, and the standards that could guide them, such as those of the \ac{IEC} 62443 series \parencite{IEC62443}, ISO/IEC 27001 \parencite{ISO27001} and the \ac{NIST} frameworks \parencite{NISTCSF2,NIST80053}, are broad, written for organisations and system owners, and difficult to translate into the concrete steps a technician must follow on site. As a result, secure practice depends on the individual technician's experience and awareness, and is rarely documented or verifiable.
+
+The problem addressed by this project is therefore the absence of a practical, evidence-based baseline that a small security installer can follow when installing and maintaining \ac{IP} cameras and access control equipment. Such a baseline should be grounded in the scientific literature and in recognised standards, validated against the observed behaviour of real equipment, and written in a form that technicians can use during their daily work.
+
+\section{Objectives and Approach}\label{sec:objectives}
+
+The main objective of this work is to produce a checklist for the secure installation and maintenance of \ac{IP} cameras and access control equipment, aimed at small security installers. The project is carried out in cooperation with a small Portuguese security installation and maintenance company, which provides the practical context and a test device for the technical analysis. To reach this objective, the work follows five steps.
+
+\begin{enumerate}
+    \item \textbf{Literature review.} A \ac{SLR} following the protocol adopted in the course is carried out to identify the threats, weaknesses and good practices reported for networked physical security systems. This step is reported in Chapter~\ref{ch:state_of_the_art}.
+    \item \textbf{Threat modelling.} The threats to a typical installation will be identified in a structured way using the \ac{STRIDE} methodology, supported by data flow diagrams drawn in draw.io or OWASP Threat Dragon.
+    \item \textbf{Standards and controls comparison.} Relevant controls from \ac{IEC} 62443, ISO/IEC 27001 and \ac{NIST} (\ac{CSF} 2.0 and SP 800-53) will be compared by topic, in order to select those that belong in the checklist.
+    \item \textbf{Network traffic analysis.} The network behaviour of a test device lent by the company will be analysed with Wireshark on an isolated laboratory network, looking for clear-text protocols and credentials, weak \ac{TLS} configurations, discovery services and unexpected outbound connections.
+    \item \textbf{Checklist and validation.} The findings will be consolidated into a checklist covering the pre-installation, installation, handover and maintenance phases. The checklist will then be reviewed with the company's technicians in a workshop, piloted on a real or past installation, and revised accordingly.
+\end{enumerate}
+
+\noindent The combination of these steps is intended to ensure that each item of the checklist can be traced back to evidence, whether from the literature, from a recognised standard or from the observed behaviour of a device, and that the final result is usable by the people it is meant for.
+
+\section{Scope and Ethical Considerations}\label{sec:scope}
+
+The technical analysis is a case study of one or a few devices, and its results should be read as illustrative of the kinds of weaknesses that may be found in this type of equipment, not as a statistically representative assessment of the market. Traffic captures are made only on equipment owned by the group or lent by the company, on an isolated laboratory network, so that no third-party system or production network is affected. No video of identifiable people is recorded, in line with the \ac{GDPR}.
+
+\section{Document Structure}\label{sec:structure}
+
+The remainder of this document is organised as follows. Chapter~\ref{ch:state_of_the_art} presents the state of the art, obtained through an \ac{SLR}: it describes the review protocol (research questions, search string, databases, selection criteria and data extraction form), reports the selection process, synthesises the data extracted from the included studies for each research question, and identifies the gaps in the literature that the remaining steps of the project address. The threat model, the comparison of standards, the network traffic analysis, the checklist and its validation, described in Section~\ref{sec:objectives}, will be reported in the subsequent chapters of the final version of this work.

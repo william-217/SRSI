@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.1)  1 NOV 2026 21:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.1)  1 NOV 2026 21:48
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1574,47 +1574,47 @@ Package csquotes Info: Redefining alias 'default' -> 'english'.
  (main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 127.
-LaTeX Font Info:    ... okay on input line 127.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 127.
-LaTeX Font Info:    ... okay on input line 127.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 127.
-LaTeX Font Info:    ... okay on input line 127.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 127.
-LaTeX Font Info:    ... okay on input line 127.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 127.
-LaTeX Font Info:    ... okay on input line 127.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 127.
-LaTeX Font Info:    ... okay on input line 127.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 127.
-LaTeX Font Info:    ... okay on input line 127.
-LaTeX Font Info:    Checking defaults for T3/cmr/m/n on input line 127.
-LaTeX Font Info:    Trying to load font information for T3+cmr on input line 12
-7.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 119.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 119.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 119.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 119.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 119.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 119.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 119.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Checking defaults for T3/cmr/m/n on input line 119.
+LaTeX Font Info:    Trying to load font information for T3+cmr on input line 11
+9.
 
 (C:\Users\andre\AppData\Local\Programs\MiKTeX\tex/latex/tipa\t3cmr.fd
 File: t3cmr.fd 2001/12/31 TIPA font definitions
 )
-LaTeX Font Info:    ... okay on input line 127.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 127.
-LaTeX Font Info:    ... okay on input line 127.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 127.
-LaTeX Font Info:    ... okay on input line 127.
-LaTeX Font Info:    Checking defaults for LY1/ptm/m/n on input line 127.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 119.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 119.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Checking defaults for LY1/ptm/m/n on input line 119.
 LaTeX Font Info:    Trying to load font information for LY1+ptm on input line 1
-27.
+19.
 
 (C:\Users\andre\AppData\Local\Programs\MiKTeX\tex/latex/ly1\ly1ptm.fd
 File: ly1ptm.fd 2001/02/01 font definitions for LY1/ptm using Berry names.
 )
-LaTeX Font Info:    ... okay on input line 127.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 127
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 119
 .
 
 (C:\Users\andre\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 127
+LaTeX Font Info:    Trying to load font information for U+msb on input line 119
 .
 
 (C:\Users\andre\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
@@ -1701,21 +1701,21 @@ Package biblatex Info: Automatic encoding selection.
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'main.bbl' found.
  (main.bbl)
-Package biblatex Info: Reference section=0 on input line 127.
-Package biblatex Info: Reference segment=0 on input line 127.
+Package biblatex Info: Reference section=0 on input line 119.
+Package biblatex Info: Reference segment=0 on input line 119.
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
 Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
 \c@lstlisting=\count564
-LaTeX Info: Redefining \microtypecontext on input line 127.
-Package microtype Info: Applying patch `item' on input line 127.
-Package microtype Info: Applying patch `toc' on input line 127.
-Package microtype Info: Applying patch `eqnum' on input line 127.
-Package microtype Info: Applying patch `footnote' on input line 127.
-Package microtype Info: Applying patch `verbatim' on input line 127.
-LaTeX Info: Redefining \microtypesetup on input line 127.
+LaTeX Info: Redefining \microtypecontext on input line 119.
+Package microtype Info: Applying patch `item' on input line 119.
+Package microtype Info: Applying patch `toc' on input line 119.
+Package microtype Info: Applying patch `eqnum' on input line 119.
+Package microtype Info: Applying patch `footnote' on input line 119.
+Package microtype Info: Applying patch `verbatim' on input line 119.
+LaTeX Info: Redefining \microtypesetup on input line 119.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -1730,7 +1730,7 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman
 )
 \footinsdefault=\insert250
 \FN@cache250=\box88
-Package hyperref Info: Link coloring OFF on input line 127.
+Package hyperref Info: Link coloring OFF on input line 119.
 
 (main.out) (main.out)
 \@outlinefile=\write6
@@ -1740,7 +1740,7 @@ Package hyperref Info: Link coloring OFF on input line 127.
 \c@mv@boldtabular=\count566
 Package babel Info: Main language set to 'english'.
 LaTeX Font Info:    Trying to load font information for T1+Montserrat-LF on inp
-ut line 127.
+ut line 119.
 
 (C:\Users\andre\AppData\Local\Programs\MiKTeX\tex/latex/montserrat\t1montserrat
 -lf.fd
@@ -1748,25 +1748,25 @@ File: T1Montserrat-LF.fd 2019/11/07 (autoinst) Font definitions for T1/Montserr
 at-LF.
 )
 LaTeX Font Info:    Font shape `T1/Montserrat-LF/regular/n' will be
-(Font)              scaled to size 12.0pt on input line 127.
+(Font)              scaled to size 12.0pt on input line 119.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `Montserrat-LF' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/Montserrat-LF/regular/n' will be
-(Font)              scaled to size 14.0pt on input line 127.
-<images/iscte.png, id=112, 567.8013pt x 287.1528pt>
+(Font)              scaled to size 14.0pt on input line 119.
+<images/iscte.png, id=110, 567.8013pt x 287.1528pt>
 File: images/iscte.png Graphic file (type png)
 <use images/iscte.png>
-Package pdftex.def Info: images/iscte.png  used on input line 127.
+Package pdftex.def Info: images/iscte.png  used on input line 119.
 (pdftex.def)             Requested size: 171.57007pt x 86.7643pt.
 LaTeX Font Info:    Font shape `T1/Montserrat-LF/bold/n' will be
-(Font)              scaled to size 14.0pt on input line 127.
+(Font)              scaled to size 14.0pt on input line 119.
  [1{C:/Users/andre/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/a
 ndre/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/montserrat/zmo_umrhwx.enc} <
 ./images/iscte.png>]
 LaTeX Font Info:    Trying to load font information for T1+Montserrat-TOsF on i
-nput line 127.
+nput line 119.
 
 (C:\Users\andre\AppData\Local\Programs\MiKTeX\tex/latex/montserrat\t1montserrat
 -tosf.fd
@@ -1774,23 +1774,23 @@ File: T1Montserrat-TOsF.fd 2019/11/07 (autoinst) Font definitions for T1/Montse
 rrat-TOsF.
 )
 LaTeX Font Info:    Font shape `T1/Montserrat-TOsF/regular/n' will be
-(Font)              scaled to size 14.0pt on input line 127.
+(Font)              scaled to size 14.0pt on input line 119.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `Montserrat-TOsF' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/Montserrat-TOsF/regular/n' will be
-(Font)              scaled to size 12.0pt on input line 127.
+(Font)              scaled to size 12.0pt on input line 119.
  [2
 
 {C:/Users/andre/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/montserrat/zmo_b4
 nxop.enc}]
-<images/ista.png, id=127, 2395.95125pt x 1071.00125pt>
+<images/ista.png, id=125, 2395.95125pt x 1071.00125pt>
 File: images/ista.png Graphic file (type png)
 <use images/ista.png>
-Package pdftex.def Info: images/ista.png  used on input line 127.
+Package pdftex.def Info: images/ista.png  used on input line 119.
 (pdftex.def)             Requested size: 171.57007pt x 76.67732pt.
-LaTeX Font Info:    Calculating math sizes for size <14> on input line 127.
+LaTeX Font Info:    Calculating math sizes for size <14> on input line 119.
 
 (C:\Users\andre\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
@@ -1800,9 +1800,9 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 [3 <./images/ista.png>]
 LaTeX Font Info:    Font shape `T1/Montserrat-TOsF/m/n' aliased to
-(Font)              `T1/Montserrat-TOsF/regular/n' on input line 127.
+(Font)              `T1/Montserrat-TOsF/regular/n' on input line 119.
 LaTeX Font Info:    Font shape `T1/Montserrat-TOsF/regular/n' will be
-(Font)              scaled to size 12.0pt on input line 127.
+(Font)              scaled to size 12.0pt on input line 119.
  [4
 
 ]
@@ -1826,7 +1826,9 @@ List of Figures
 \tf@lof=\write8
 \openout8 = `main.lof'.
 
- [5] [6
+ [5
+
+] [6
 
 ]
 List of Tables
@@ -1834,34 +1836,25 @@ List of Tables
 \tf@lot=\write9
 \openout9 = `main.lot'.
 
- [7] [8
+ [7
 
-]
-List of Acronyms
+] [8
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [9
-
-]
-[10]
+] (chapters/introduction.tex
 Chapter 1
 Package acronym Info: Label `acro:CCTV' newly defined as it shall be overridden
 
-although it is yet undefined on input line 134.
+although it is yet undefined on input line 3.
 Package acronym Info: Label `acro:IP' newly defined as it shall be overridden
-although it is yet undefined on input line 134.
+although it is yet undefined on input line 3.
 Package acronym Info: Label `acro:NIS2' newly defined as it shall be overridden
 
-although it is yet undefined on input line 142.
+although it is yet undefined on input line 11.
 Package acronym Info: Label `acro:IEC' newly defined as it shall be overridden
-although it is yet undefined on input line 146.
+although it is yet undefined on input line 15.
 Package acronym Info: Label `acro:NIST' newly defined as it shall be overridden
 
-although it is yet undefined on input line 146.
+although it is yet undefined on input line 15.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
@@ -1873,20 +1866,20 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.147 
-       [1
+l.16 
+      [1
 
 
 ]
 Package acronym Info: Label `acro:SLR' newly defined as it shall be overridden
-although it is yet undefined on input line 155.
+although it is yet undefined on input line 24.
 Package acronym Info: Label `acro:STRIDE' newly defined as it shall be overridd
 en
-although it is yet undefined on input line 156.
+although it is yet undefined on input line 25.
 Package acronym Info: Label `acro:CSF' newly defined as it shall be overridden
-although it is yet undefined on input line 157.
+although it is yet undefined on input line 26.
 Package acronym Info: Label `acro:TLS' newly defined as it shall be overridden
-although it is yet undefined on input line 158.
+although it is yet undefined on input line 27.
 
 Underfull \vbox (badness 2042) has occurred while \output is active []
 
@@ -1898,97 +1891,97 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.160 \end{enumerate}
-                      [2]
+l.29 \end{enumerate}
+                     [2]
 Package acronym Info: Label `acro:GDPR' newly defined as it shall be overridden
 
-although it is yet undefined on input line 166.
- (literature_review.tex
+although it is yet undefined on input line 35.
+) (chapters/literature_review.tex
 \slrunit=\skip107
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.3}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.29 \chapter
+l.17 \chapter
              {State of the Art}\label{ch:state_of_the_art} [3]
 pdfTeX warning (ext4): destination with the same identifier (name{page.4}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.29 \chapter
+l.17 \chapter
              {State of the Art}\label{ch:state_of_the_art} [4
 
 ]
 Chapter 2
 Package acronym Info: Label `acro:PICOC' newly defined as it shall be overridde
 n
-although it is yet undefined on input line 60.
+although it is yet undefined on input line 47.
 [5]
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
-Underfull \hbox (badness 1325) in paragraph at lines 95--95
+Underfull \hbox (badness 1325) in paragraph at lines 82--82
 []|\T1/cmr/m/n/10.95 Installation and
  []
 
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 102.
+nput line 89.
 [6]
 Package acronym Info: Label `acro:IoT' newly defined as it shall be overridden
-although it is yet undefined on input line 155.
+although it is yet undefined on input line 142.
 Package acronym Info: Label `acro:PRISMA' newly defined as it shall be overridd
 en
-although it is yet undefined on input line 162.
+although it is yet undefined on input line 149.
  [7]
-Underfull \hbox (badness 2401) in paragraph at lines 231--231
+Underfull \hbox (badness 2401) in paragraph at lines 218--218
 []|\T1/cmr/m/n/10.95 Penetration test-ing, scan-ning, fuzzing,
  []
 
 
-Underfull \hbox (badness 5431) in paragraph at lines 233--233
+Underfull \hbox (badness 5431) in paragraph at lines 220--220
 []|\T1/cmr/m/n/10.95 Actionable guid-ance for in-
  []
 
 
-Underfull \hbox (badness 4316) in paragraph at lines 258--258
+Underfull \hbox (badness 4316) in paragraph at lines 244--244
 []|\T1/cmr/m/n/10 Security chal-lenges and mit-i-ga-tion
  []
 
 
-Underfull \hbox (badness 2020) in paragraph at lines 258--258
+Underfull \hbox (badness 2020) in paragraph at lines 244--244
 []|\T1/cmr/m/n/10 Systematic re-
  []
 
 
-Underfull \hbox (badness 2772) in paragraph at lines 259--259
+Underfull \hbox (badness 2772) in paragraph at lines 245--245
 []|\T1/cmr/m/n/10 Survey or re-
  []
 
 
-Underfull \hbox (badness 4132) in paragraph at lines 260--260
+Underfull \hbox (badness 4132) in paragraph at lines 246--246
 []|\T1/cmr/m/n/10 Other (as-sess-
  []
 
 
-Underfull \hbox (badness 3514) in paragraph at lines 260--260
+Underfull \hbox (badness 3514) in paragraph at lines 246--246
 \T1/cmr/m/n/10 ment method-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 261--261
+Underfull \hbox (badness 10000) in paragraph at lines 247--247
 []|\T1/cmr/m/n/10 Other (de-tec-
  []
 
 
-Underfull \hbox (badness 2503) in paragraph at lines 262--262
+Underfull \hbox (badness 2503) in paragraph at lines 248--248
 []|\T1/cmr/m/n/10 Framework or
  []
 
 
-Underfull \hbox (badness 2503) in paragraph at lines 267--267
+Underfull \hbox (badness 2503) in paragraph at lines 253--253
 []|\T1/cmr/m/n/10 Framework or
  []
 
@@ -2001,7 +1994,7 @@ Underfull \vbox (badness 5260) has occurred while \output is active []
  [8]
 [9]
 Package acronym Info: Label `acro:DoS' newly defined as it shall be overridden
-although it is yet undefined on input line 331.
+although it is yet undefined on input line 317.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
@@ -2011,53 +2004,53 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
  [10]
 Package acronym Info: Label `acro:CVSS' newly defined as it shall be overridden
 
-although it is yet undefined on input line 346.
+although it is yet undefined on input line 332.
 Package acronym Info: Label `acro:RTSP' newly defined as it shall be overridden
 
-although it is yet undefined on input line 346.
+although it is yet undefined on input line 332.
 Package acronym Info: Label `acro:HTTP' newly defined as it shall be overridden
 
-although it is yet undefined on input line 346.
+although it is yet undefined on input line 332.
 Package acronym Info: Label `acro:MQTT' newly defined as it shall be overridden
 
-although it is yet undefined on input line 346.
+although it is yet undefined on input line 332.
 Package acronym Info: Label `acro:MITM' newly defined as it shall be overridden
 
-although it is yet undefined on input line 346.
+although it is yet undefined on input line 332.
 
 [11]
 Package acronym Info: Label `acro:CVE' newly defined as it shall be overridden
-although it is yet undefined on input line 348.
+although it is yet undefined on input line 334.
 Package acronym Info: Label `acro:VPN' newly defined as it shall be overridden
-although it is yet undefined on input line 352.
+although it is yet undefined on input line 338.
 Package acronym Info: Label `acro:MFA' newly defined as it shall be overridden
-although it is yet undefined on input line 352.
+although it is yet undefined on input line 338.
 Package acronym Info: Label `acro:OWASP' newly defined as it shall be overridde
 n
-although it is yet undefined on input line 402.
+although it is yet undefined on input line 388.
 Package acronym Info: Label `acro:ENISA' newly defined as it shall be overridde
 n
-although it is yet undefined on input line 402.
+although it is yet undefined on input line 388.
 Package acronym Info: Label `acro:ETSI' newly defined as it shall be overridden
 
-although it is yet undefined on input line 402.
+although it is yet undefined on input line 388.
  [12] [13] [14]
 Package acronym Info: Label `acro:VLAN' newly defined as it shall be overridden
 
-although it is yet undefined on input line 484.
+although it is yet undefined on input line 470.
 Package acronym Info: Label `acro:UPnP' newly defined as it shall be overridden
 
-although it is yet undefined on input line 496.
+although it is yet undefined on input line 482.
 Package acronym Info: Label `acro:ONVIF' newly defined as it shall be overridde
 n
-although it is yet undefined on input line 496.
+although it is yet undefined on input line 482.
 
-Underfull \hbox (badness 10000) in paragraph at lines 497--497
+Underfull \hbox (badness 10000) in paragraph at lines 483--483
 []|\T1/cmr/m/n/10.95 Network seg-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 499--499
+Underfull \hbox (badness 10000) in paragraph at lines 485--485
 []|\T1/cmr/m/n/10.95 Firmware and
  []
 
@@ -2066,7 +2059,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 499--499
 ]
 References
 [19] [20]
-runsystem(latexminted cleantemp  --timestamp 20261101213635Z FAD58DE7366495DB46
+runsystem(latexminted cleantemp  --timestamp 20261101214800Z FAD58DE7366495DB46
 50CFEFAC2FCD61)...disabled (restricted).
 
  (main.aux)
@@ -2075,19 +2068,19 @@ LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 72C213DD351113585074FABF1E0A2955;5433.
+(rerunfilecheck)             Checksum: 634F38962D752EEBFBE1653094690B58;5302.
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 48440 strings out of 467392
- 961821 string characters out of 5405639
- 2395101 words of memory out of 5000000
- 76731 multiletter control sequences out of 15000+600000
+ 48390 strings out of 467392
+ 961711 string characters out of 5405639
+ 2393960 words of memory out of 5000000
+ 76733 multiletter control sequences out of 15000+600000
  730872 words of font info for 111 fonts, out of 8000000 for 9000
  1306 hyphenation exceptions out of 8191
- 504i,12n,487p,1651b,2312s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 504i,12n,487p,1660b,2312s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\andre\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm
 0800.pk> <C:\Users\andre\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
 0\ecti0800.pk> <C:\Users\andre\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec
@@ -2110,9 +2103,9 @@ en/ec/dpi600\ecbx1440.pk><C:/Users/andre/AppData/Local/Programs/MiKTeX/fonts/ty
 pe1/public/montserrat/Montserrat-Bold.pfb><C:/Users/andre/AppData/Local/Program
 s/MiKTeX/fonts/type1/public/montserrat/Montserrat-Regular.pfb><C:/Users/andre/A
 ppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on main.pdf (34 pages, 564284 bytes).
+Output written on main.pdf (32 pages, 528225 bytes).
 PDF statistics:
- 1461 PDF objects out of 1728 (max. 8388607)
- 182 named destinations out of 1000 (max. 500000)
- 16111 words of extra memory for PDF output out of 17280 (max. 10000000)
+ 1240 PDF objects out of 1440 (max. 8388607)
+ 125 named destinations out of 1000 (max. 500000)
+ 16103 words of extra memory for PDF output out of 17280 (max. 10000000)
 

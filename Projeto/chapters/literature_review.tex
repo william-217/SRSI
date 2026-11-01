@@ -1,36 +1,23 @@
-% =====================================================================
-%  CHAPTER 2 -- STATE OF THE ART (SYSTEMATIC LITERATURE REVIEW)
-%  Follows the course "Protocol for systematic literature review".
-%  All numbers come from the Parsifal exports (articles.xls and
-%  data_extraction.xls). The charts are drawn with plain LaTeX rules,
-%  so no external figure files are needed.
-% =====================================================================
+\newcommand{\nIEEE}{68}
+\newcommand{\nScopus}{39}
+\newcommand{\nTotal}{107}
+\newcommand{\nDup}{14}
+\newcommand{\nScreened}{93}
+\newcommand{\nExcl}{83}
+\newcommand{\nIncl}{10}
 
-% Selection-flow counts (Parsifal "articles" export); the figure and the text use them.
-\newcommand{\nIEEE}{68}        % imported from IEEE Xplore
-\newcommand{\nScopus}{39}      % imported from Scopus
-\newcommand{\nTotal}{107}      % = \nIEEE + \nScopus
-\newcommand{\nDup}{14}         % duplicates removed (7 IEEE, 7 Scopus)
-\newcommand{\nScreened}{93}    % records screened after duplicate removal
-\newcommand{\nExcl}{83}        % records excluded (title/abstract and full text)
-\newcommand{\nIncl}{10}        % studies included in the synthesis
-
-% ---- horizontal bar chart used by the figures of this chapter ----
-% Drawn with \rule inside a tabular (no pgfplots), so it compiles almost instantly.
-% \begin{slrbars}{length of one unit} \slrbar[colour]{label}{value} ... \end{slrbars}
 \newlength{\slrunit}
 \newenvironment{slrbars}[1]
   {\setlength{\slrunit}{#1}\footnotesize\renewcommand{\arraystretch}{1.15}%
    \begin{tabular}{@{}r@{\hspace{6pt}}l@{}}}
   {\end{tabular}}
 \newcommand{\slrbar}[3][blue!45]{#2 & \textcolor{#1}{\rule[-0.35ex]{#3\slrunit}{1.6ex}}\,#3 \\}
-\newcommand{\slrmark}{$\bullet$}  % mark used in the evidence matrix
+\newcommand{\slrmark}{$\bullet$}
 
 \chapter{State of the Art}\label{ch:state_of_the_art}
 
 This chapter presents the state of the art on the security of \ac{IP} cameras and access control systems at installation and maintenance. It was obtained through an \ac{SLR} that follows the protocol adopted in the course, which is based on the guidelines for systematic reviews in software engineering \parencite{Kitchenham2007}: the problem and the research questions are defined first, then the search string and the databases, the selection process, and finally the data extraction and its synthesis. The review asks what the recent literature recommends for the secure installation and maintenance of these systems, and whether it gives a small installer anything practical to apply.
 
-% =====================================================================
 \section{Review Protocol}\label{sec:slr_protocol}
 
 \subsection{Problem and Research Questions}\label{sec:slr_rq}
@@ -239,7 +226,6 @@ Main limitations or gaps & Free text & RQ1 \\
 
 No formal quality assessment of the included studies was carried out. This step is optional in the protocol and was left out because of the limited time available for the project. Instead, the limitations reported by each study, or noticed while reading it, were recorded in the field \textit{main limitations or gaps} of the extraction form, and they are taken into account when the results are interpreted in Section~\ref{sec:slr_results}.
 
-% =====================================================================
 \section{Results}\label{sec:slr_results}
 
 \subsection{Overview of the Included Studies (RQ6 and RQ7)}\label{sec:slr_overview}
@@ -507,7 +493,6 @@ Procurement & Choose vendors by their vulnerability and patching record and requ
 
 Answering the general question RQ1, the current approach to the cybersecurity of cameras at installation and maintenance is, in the recent literature, one of generic hygiene measures supported by assessments of a few devices. The measures are consistent across studies, but they are described at the level of principles (``keep the firmware up to date'', ``segment the network''), without procedures, verification steps or a distinction between what the installer controls and what the vendor or the customer controls.
 
-% =====================================================================
 \section{Discussion and Gaps}\label{sec:slr_discussion}
 
 The review points to five gaps, which shape the rest of this work.
