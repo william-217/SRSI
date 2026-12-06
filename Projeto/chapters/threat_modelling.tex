@@ -1,0 +1,266 @@
+\chapter{Threat Modelling with STRIDE}\label{ch:threat_modelling}
+
+This chapter identifies, in a structured way, the threats to a typical small installation of an \ac{IP} camera, using the \ac{STRIDE} methodology \cite{Shostack2014}. Its purpose is to turn the weaknesses reported in the literature (Chapter~\ref{ch:literature_review}) and the behaviour documented by the manufacturer into a list of threats that can be traced to concrete installation and maintenance decisions. The threats are derived from the device documentation \cite{AxisM3004Manual} and from the review; they have not yet been tested on the laboratory device, which is the purpose of Chapter~\ref{ch:traffic_analysis}. The result of this chapter is the starting point for the comparison of controls in Chapter~\ref{ch:standards}.
+
+\section{Method}\label{sec:tm_method}
+
+\ac{STRIDE} classifies threats into six categories, each of which is the violation of a security property (Table~\ref{tab:stride_cat}). Following the per-element approach \cite{Shostack2014}, the system is modelled as a data flow diagram (DFD) made of external entities, processes, data stores and data flows, separated by trust boundaries. Each element is then examined only for the categories that can apply to its type (Table~\ref{tab:stride_elem}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{The six STRIDE categories and the security property each one violates.}\label{tab:stride_cat}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Letter & Threat category & Property violated \\
+\midrule
+S & Spoofing & Authenticity \\
+T & Tampering & Integrity \\
+R & Repudiation & Non-repudiation \\
+I & Information disclosure & Confidentiality \\
+D & Denial of service & Availability \\
+E & Elevation of privilege & Authorisation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{STRIDE categories examined for each type of DFD element \cite{Shostack2014}. Repudiation applies to a data store only when it holds logs.}\label{tab:stride_elem}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Element type & S & T & R & I & D & E \\
+\midrule
+External entity & $\bullet$ & & $\bullet$ & & & \\
+Process & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
+Data store & & $\bullet$ & ($\bullet$) & $\bullet$ & $\bullet$ & \\
+Data flow & & $\bullet$ & & $\bullet$ & $\bullet$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The analysis follows five steps: (1) define the scope, the assets and the attackers; (2) draw the DFD of a typical installation; (3) examine each element for the applicable categories, using the device manual and the studies of the review as sources; (4) give each threat a provisional rating; and (5) group the threats by theme, so that they can be compared with the controls of the standards in Chapter~\ref{ch:standards}.
+
+The rating combines a likelihood $L$ and an impact $I$, each on a scale from 1 to 3, and the risk is their product. Likelihood is 1 when the attack needs physical presence, prior administrator access or the deception of a person, 2 when it needs a position on the local network, a specific configuration or a known flaw, and 3 when it can be carried out remotely without any special condition. Impact is 1 when only information of little value is revealed; 2 when there is a temporary loss of availability or a loss of accuracy of logs, timestamps or live video; and 3 when it leads to loss of control of the device, disclosure of video, loss or alteration of stored recordings, or a foothold in the customer's network. A product of 6 or more is rated High (H), 3 or 4 Medium (M), and 2 or less Low (L). These ratings are the authors' judgement, used to prioritise and not as measurements; they will be revisited after the traffic analysis.
+
+\section{Scope, Assets and Attackers}\label{sec:tm_scope}
+
+The model covers an \ac{IP} camera of the type studied in the review, and the activities of the installer during installation, commissioning, handover and maintenance. Electronic access control is not modelled. The review of Chapter~\ref{ch:literature_review} found no recent study on it, and the project has no access control device to analyse, so a threat model for it would rest on assumptions only. It is left as a limitation and as future work (Chapter~\ref{ch:conclusions}). Video analytics and the internal security of the vendor's cloud services are also outside the scope, as in the review.
+
+The reference installation is a camera powered over Ethernet and connected to a switch of the customer's network, which also holds workstations and a router with Internet access. Video is recorded to a microSD card in the camera or to a network share, and is viewed by users on the local network or remotely. The device studied is an AXIS M3004-V fixed dome network camera with one-megapixel resolution and a microSD slot, lent by the cooperating company together with a power over Ethernet injector. Its manual applies to firmware 5.40 and later and dates from August 2019 \cite{AxisM3004Manual}. The firmware version running on the device will be recorded in Chapter~\ref{ch:traffic_analysis}, and threats that depend on the version are marked as such.
+
+The assets to protect are:
+\begin{itemize}
+    \item the live video and the snapshots, which show people and premises and are personal data under the \ac{GDPR};
+    \item the recordings, which may be needed as evidence and whose integrity matters;
+    \item the credentials and the configuration of the device;
+    \item the firmware running on the device;
+    \item the availability of the surveillance function itself; and
+    \item the customer's network, to which a compromised camera gives access.
+\end{itemize}
+
+Four attacker profiles are considered. The first is an opportunistic attacker on the Internet, who finds exposed devices with scans and tries default credentials and known flaws, as in the studies that counted exposed cameras \cite{rtsp_uz}. The second is a person with access to the local network, such as a visitor, a compromised workstation or a malicious insider. The third is a person with physical access to the device. The fourth is a person who abuses the installation and maintenance process, for example by impersonating a technician.
+
+\section{System Model}\label{sec:tm_model}
+
+Figure~\ref{fig:dfd} shows the DFD of the reference installation and Table~\ref{tab:dfd_elements} describes its elements. There are three trust boundaries: the device itself (TB1), the customer's local network (TB2) and the Internet (TB3). Local network services such as the router, the DHCP server and the NTP source are not drawn, to keep the figure readable; they are part of the flow F7.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=Stealth, font=\scriptsize,
+  ee/.style={draw, rectangle, minimum width=2.5cm, minimum height=0.95cm, align=center},
+  pr/.style={draw, rounded corners=9pt, minimum width=2.5cm, minimum height=1.0cm, align=center},
+  ds/.style={rectangle, minimum width=3.0cm, minimum height=0.9cm, align=center,
+     append after command={\pgfextra{\draw (\tikzlastnode.north west) -- (\tikzlastnode.north east);
+                                     \draw (\tikzlastnode.south west) -- (\tikzlastnode.south east);}}},
+  fl/.style={font=\tiny, fill=white, inner sep=1.5pt}]
+  % trust boundaries
+  \draw[dashed, rounded corners=4pt] (0,1.0) rectangle (12.2,7.7);
+  \node[anchor=north west] at (0.1,7.65) {TB2: customer network};
+  \draw[dashed, rounded corners=4pt] (4.1,2.0) rectangle (12.0,6.9);
+  \node[anchor=north west] at (4.2,6.85) {TB1: camera};
+  \draw[dashed, rounded corners=4pt] (0,-2.3) rectangle (12.2,0.6);
+  \node[anchor=north west] at (0.1,0.55) {TB3: Internet};
+  % external entities
+  \node[ee] (ee1) at (1.8,5.6) {EE1\\Installer};
+  \node[ee] (ee2) at (1.8,3.0) {EE2\\Local viewer};
+  \node[ee] (ee3) at (2.6,-1.1) {EE3\\Remote viewer};
+  \node[ee] (ee4) at (9.2,-1.1) {EE4\\Vendor and\\cloud services};
+  % processes
+  \node[pr] (p1) at (6.0,5.4) {P1\\Management\\services};
+  \node[pr] (p2) at (6.0,3.0) {P2\\Video\\streaming};
+  % data stores
+  \node[ds] (ds1) at (10.3,6.0) {DS1\\Configuration\\and credentials};
+  \node[ds] (ds3) at (10.3,4.45) {DS3\\Firmware image};
+  \node[ds] (ds2) at (10.3,3.0) {DS2\\Recordings};
+  % flows
+  \draw[->] (ee1) -- node[fl,above=1pt] {F1} (p1);
+  \draw[<->] (ee2) -- node[fl,above=1pt] {F2} (p2);
+  \draw[<->] (ee3) -- node[fl,pos=0.35] {F3} (p2);
+  \draw[<->] (p1.east) -- node[fl] {F4} (ds1.west);
+  \draw[->] (p1.east) -- node[fl,pos=0.55] {F5} (ds3.west);
+  \draw[->] (p2.east) -- node[fl] {F6} (ds2.west);
+  \draw[<->] (ee4) -- node[fl,pos=0.45] {F7} (9.2,2.0);
+\end{tikzpicture}}
+\caption{Data flow diagram of the reference installation, with the three trust boundaries. The recording store (DS2) is the microSD card in the camera, or a network share on the customer's network.}\label{fig:dfd}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Elements of the data flow diagram.}\label{tab:dfd_elements}
+\begin{tabular}{@{}L{0.9cm}L{3.4cm}L{9.6cm}@{}}
+\toprule
+ID & Element & Description \\
+\midrule
+EE1 & Installer & Technician with a laptop who installs, configures, hands over and maintains the device. \\
+EE2 & Local viewer & User or recorder on the customer's network who watches the video. \\
+EE3 & Remote viewer & User outside the customer's network, with or without a VPN. \\
+EE4 & Vendor and cloud services & Vendor website for firmware, AXIS Video Hosting System, Dynamic DNS. \\
+P1 & Management services & Web interface, programming interface, ONVIF, FTP server, SNMP, scripting and applications. \\
+P2 & Video streaming & RTSP and HTTP streams, snapshots, event and recording actions. \\
+DS1 & Configuration and credentials & Settings, user accounts and the logs of the device. \\
+DS2 & Recordings & MicroSD card in the camera or network share. \\
+DS3 & Firmware image & Firmware stored on the device and files used for upgrades. \\
+F1 & Installer to P1 & Configuration, password setting, firmware and application upload. \\
+F2, F3 & Viewers and P2 & Stream requests and video, from the local network (F2) or from the Internet (F3). \\
+F4, F5, F6 & P1 and P2 to stores & Reads and writes of configuration (F4), firmware (F5) and recordings (F6). \\
+F7 & Device and network services & Address assignment, discovery, time, UPnP and port mapping, cloud and DDNS services, e-mail, FTP and HTTP notifications. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Identified Threats}\label{sec:tm_threats}
+
+Applying \ac{STRIDE} to the elements of the model gives the 23 threats of Tables~\ref{tab:threats_p1} to~\ref{tab:threats_phys}. The \emph{Basis} column states where each threat comes from: the page of the device manual, the studies of the review that report it (identified by the numbers S1 to S10 of Chapter~\ref{ch:literature_review}), or the authors' own analysis. The last column gives the risk rating and, in brackets, the product $L \times I$. Where the manual describes a feature but not its default state or its effect, the entry says that this is to be verified on the device.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Threats to the management services of the camera (P1).}\label{tab:threats_p1}
+\begin{tabular}{@{}L{0.9cm}L{1.4cm}L{7.3cm}L{3.1cm}L{1.3cm}@{}}
+\toprule
+ID & STRIDE & Threat and scenario & Basis & Risk \\
+\midrule
+T01 & S & An attacker logs in as the administrator \texttt{root} with a default, unchanged, reused or guessable password. The account name is fixed and cannot be deleted, so only the password has to be found. & \cite[p.~8]{AxisM3004Manual}; S1, S6, S9 \cite{iotvs_review,rtsp_uz,smarthome_pentest} & H (9) \\\addlinespace[3pt]
+T02 & I & The root password is set over plain HTTP at first access unless a self-signed certificate is created first, so anyone on the same network segment can read it during commissioning. & \cite[p.~8]{AxisM3004Manual}; S3 \cite{iot_assess_method} & H (6) \\\addlinespace[3pt]
+T03 & I\,T & Login and configuration traffic can be read and modified when HTTPS is not enabled with a connection policy for each user group, or when unencrypted HTTP and RTSP passwords are allowed for compatibility with clients. & \cite[p.~34]{AxisM3004Manual}; S1 \cite{iotvs_review} & H (6) \\\addlinespace[3pt]
+T04 & E & A remote attacker exploits a known or unknown flaw in the web interface or in a network service, such as missing boundary checks or command injection, and takes control of the device. Firmware is not updated automatically, so flaws persist after commissioning. & \cite[p.~45]{AxisM3004Manual}; S7, S8 \cite{china_regulation,camveil} & H (6) \\\addlinespace[3pt]
+T05 & E & An attacker who already has administrator access gains persistence through the scripting editor, Plain Config, file upload or third-party applications, which are restarted automatically with the product. & \cite[pp.~28, 43--44]{AxisM3004Manual} & M (3) \\\addlinespace[3pt]
+T06 & R & Administrative changes cannot be attributed to a person: the default administrator account is permanent and is likely to be shared, and the access log lists only failed attempts unless it is configured to list all connections. & \cite[pp.~8, 43]{AxisM3004Manual} & M (4) \\\addlinespace[3pt]
+T07 & I\,T & If SNMP v1/v2c is enabled, the default community names (\texttt{public} for read, \texttt{write} for write) allow device information to be read and settings to be changed. Whether SNMP is enabled by default is to be verified on the device. & \cite[p.~40]{AxisM3004Manual} & M (4) \\\addlinespace[3pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Threats to the video streaming service of the camera (P2).}\label{tab:threats_p2}
+\begin{tabular}{@{}L{0.9cm}L{1.4cm}L{7.3cm}L{3.1cm}L{1.3cm}@{}}
+\toprule
+ID & STRIDE & Threat and scenario & Basis & Risk \\
+\midrule
+T08 & I & Live video or snapshots are viewed without credentials, through the anonymous viewer login, an RTSP service that does not require authentication, or the documented still-image URL. & \cite[pp.~13, 34]{AxisM3004Manual}; S6 \cite{rtsp_uz} & H (6) \\\addlinespace[3pt]
+T09 & D & The streaming service is made unavailable by malformed RTSP or HTTP requests or by flooding, or, as inferred from the documented limit of 20 simultaneous unicast connections, by opening enough streams to exhaust it. & \cite[p.~12]{AxisM3004Manual}; S7, S8 \cite{china_regulation,camveil} & M (4) \\\addlinespace[3pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Threats to the data stores of the camera.}\label{tab:threats_ds}
+\begin{tabular}{@{}L{0.9cm}L{1.4cm}L{7.3cm}L{3.1cm}L{1.3cm}@{}}
+\toprule
+ID & STRIDE & Threat and scenario & Basis & Risk \\
+\midrule
+T10 & I & Recordings are read offline by removing the microSD card. The manual describes the supported file systems but does not mention encryption of the card. & \cite[pp.~5, 41]{AxisM3004Manual} & M (3) \\\addlinespace[3pt]
+T11 & T & Recordings are altered or deleted by an attacker with administrator access, or with write access to the network share used for storage. Protection against removal (the lock option) is optional. & \cite[pp.~41--42]{AxisM3004Manual} & M (3) \\\addlinespace[3pt]
+T12 & T & A malicious or outdated firmware image is installed, either by an attacker with administrator access or by manipulating an upgrade carried out over HTTP or FTP. The manual does not document how the authenticity of a firmware file is verified; this is to be checked. & \cite[pp.~45, 50]{AxisM3004Manual} & M (3) \\\addlinespace[3pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Threats to the data flows and to the surrounding network.}\label{tab:threats_flows}
+\begin{tabular}{@{}L{0.9cm}L{1.4cm}L{7.3cm}L{3.1cm}L{1.3cm}@{}}
+\toprule
+ID & STRIDE & Threat and scenario & Basis & Risk \\
+\midrule
+T13 & I & Live video is intercepted on the network. The manual describes encryption only for HTTPS browsing, so video streamed over RTP or over plain HTTP is exposed, and stream interception was demonstrated on an unprotected camera. & \cite[pp.~12, 34]{AxisM3004Manual}; S1, S9 \cite{iotvs_review,smarthome_pentest} & H (6) \\\addlinespace[3pt]
+T14 & T & An attacker with a position on the network, for example through ARP spoofing, modifies traffic or replaces video frames. Attacks on the content of the video were reported in the review. & S4, S5, S10 \cite{rt_detect_cp,securing_ipcam,vision_wifi} & M (4) \\\addlinespace[3pt]
+T15 & I & The camera becomes reachable from the Internet without the installer intending it: NAT traversal uses UPnP to ask the router to open ports, and ports may also be forwarded manually for remote viewing. Exposed RTSP and web ports are found by Internet-wide scans. & \cite[pp.~8, 39--40]{AxisM3004Manual}; S6 \cite{rtsp_uz} & H (6) \\\addlinespace[3pt]
+T16 & I & Unexpected outbound connections: the AXIS Video Hosting System and Dynamic DNS services let the camera contact third-party services over the Internet, and the manual states that AVHS is enabled by default. What the device actually contacts is to be verified in the traffic analysis. & \cite[p.~37]{AxisM3004Manual} & M (4) \\\addlinespace[3pt]
+T17 & I & Discovery services (UPnP, Bonjour) and the link-local address are enabled by default and announce the presence, model and address of the camera to every host on the segment. & \cite[pp.~38, 40--41]{AxisM3004Manual} & L (2) \\\addlinespace[3pt]
+T18 & R\,T & The clock is unset or manipulated, for example through a spoofed NTP server, so that recordings and logs carry unreliable timestamps. A wrong time also breaks certificate validation with IEEE 802.1X. & \cite[pp.~35--36, 47]{AxisM3004Manual} & M (4) \\\addlinespace[3pt]
+T19 & S\,E & A rogue device plugged into the camera's cable or switch port gains access to the customer's network, and a compromised camera on a flat network can be used to reach other hosts. IP address filtering and IEEE 802.1X are available but optional. & \cite[pp.~34--35]{AxisM3004Manual}; S1, S3, S5, S6, S9 \cite{iotvs_review,iot_assess_method,securing_ipcam,rtsp_uz,smarthome_pentest} & H (6) \\\addlinespace[3pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Threats related to physical access and to the installation process.}\label{tab:threats_phys}
+\begin{tabular}{@{}L{0.9cm}L{1.4cm}L{7.3cm}L{3.1cm}L{1.3cm}@{}}
+\toprule
+ID & STRIDE & Threat and scenario & Basis & Risk \\
+\midrule
+T20 & T\,E & With physical access, an attacker removes the dome cover and presses the control button to reset the camera to factory defaults. The password and the IP address are erased, and whoever reaches the device first can set a new password. & \cite[pp.~5, 8, 44]{AxisM3004Manual} & M (3) \\\addlinespace[3pt]
+T21 & D & The camera is covered, sprayed, repositioned or defocused. A tampering detector exists, but it only helps if an action rule is configured to notify someone. & \cite[p.~25]{AxisM3004Manual} & M (4) \\\addlinespace[3pt]
+T22 & I & Credentials are passed on at handover through insecure channels (e-mail, messages, paper) or kept in the installer's notes, and the same password may be reused across customers. This threat comes from the authors' analysis of the installation process and is to be confirmed with the company. & Authors' analysis & H (6) \\\addlinespace[3pt]
+T23 & S & A person impersonates the installer or a maintenance technician to obtain credentials, remote access or physical access. & Authors' analysis & M (3) \\\addlinespace[3pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three observations follow from the tables. First, most threats arise from decisions taken at installation or commissioning: the password, the channel used to set it, the services left enabled, the network on which the device is placed and the way remote access is arranged. These are within the installer's reach. Second, many of the exposures come from features that the manual describes as enabled by default or as optional (discovery, UPnP, AVHS, anonymous access, SNMP communities, logging level, tampering notifications), so that a device left in its default state is exposed in ways the customer does not see. Third, the physical barrier is thin: the control button used for the reset is reached by removing the dome cover, and the microSD card can be taken out of the device (T10 and T20). After a reset, the first person to reach the device defines its password (T20).
+
+\section{Summary and Implications}\label{sec:tm_summary}
+
+Of the 23 threats, 9 are rated High, 13 Medium and 1 Low. The list is not exhaustive. Table~\ref{tab:stride_counts} shows how they are spread across the \ac{STRIDE} categories. Information disclosure and tampering dominate, which is consistent with the review, where weak authentication, exposed services and unencrypted communication were the most frequent findings. Repudiation and denial of service are less represented.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Number of threats per STRIDE category. A threat may belong to more than one category.}\label{tab:stride_counts}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Category & Threats & Of which High \\
+\midrule
+Spoofing & 3 & 2 \\
+Tampering & 7 & 1 \\
+Repudiation & 2 & 0 \\
+Information disclosure & 10 & 6 \\
+Denial of service & 2 & 0 \\
+Elevation of privilege & 4 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:threat_themes} groups the threats by the same twelve themes that Chapter~\ref{ch:standards} uses to compare the standards, which extend the themes of the recommendations found in the review. Every theme is linked to at least one threat, and each of the threats can be influenced at the installation stage. The installer cannot remove all of them alone: T04, T09, T12 and T13 depend partly on how the vendor designed and updates the product, and T10, T20 and T21 depend on the customer's premises. For these the installer can reduce exposure and verify what has been done, and should state what remains with others.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Threats grouped by theme.}\label{tab:threat_themes}
+\begin{tabular}{@{}L{6.5cm}L{7.0cm}@{}}
+\toprule
+Theme & Threats \\
+\midrule
+Inventory and documentation & T22 \\
+Credentials and authentication & T01, T02, T08, T22 \\
+Access rights & T05, T06, T11 \\
+Secure configuration and exposed services & T04, T05, T07, T08, T15, T16, T17 \\
+Network segmentation & T11, T14, T16, T19 \\
+Secure protocols and encryption & T02, T03, T13, T14 \\
+Remote access & T15 \\
+Firmware and vulnerability management & T04, T12 \\
+Logging, monitoring and time & T06, T18, T21 \\
+Physical protection & T10, T20, T21 \\
+Suppliers and maintenance & T23 \\
+Availability and resilience & T09 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The model has limits. It is based on one device, documented by a manual that is several years old, and the real behaviour of the device depends on its firmware. The threats taken from the manual are what the documentation says is possible, not what has been shown; the traffic analysis of Chapter~\ref{ch:traffic_analysis} will confirm or discard those that can be observed on the network, such as T02, T03, T13, T16 and T17. The ratings are qualitative. Finally, the threats about the installation process (T22 and T23) come from the authors' analysis and will be put to the company's technicians in the validation (Chapter~\ref{ch:validation}).
+
+\section{Chapter Summary}\label{sec:tm_chapter_summary}
+
+The \ac{STRIDE} analysis of a typical installation identified 23 threats, grouped in twelve themes. Most of them can be traced to choices made at installation and maintenance, and many to features that are enabled by default or optional. These threats are the criterion used in the next chapter to decide which controls from the standards belong in the checklist.

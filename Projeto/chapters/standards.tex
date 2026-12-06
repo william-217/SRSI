@@ -1,0 +1,120 @@
+% TODO before submission: ISO/IEC 27001 and IEC 62443 are paywalled. Check every
+% clause/requirement identifier in the comparison table and in the table of
+% selected controls against the standards themselves (Iscte library access).
+
+\chapter{Standards and Controls Comparison}\label{ch:standards}
+
+The review of Chapter~\ref{ch:literature_review} found that standards are cited as background but rarely turned into steps that a technician can perform, and the threat model of Chapter~\ref{ch:threat_modelling} produced a list of threats that the checklist has to address. This chapter compares the standards and frameworks named in the project proposal by topic, to find out what each one asks for on the themes of the threat model, and selects the controls that belong in the checklist.
+
+\section{Selection and Method}\label{sec:std_method}
+
+The comparison covers \ac{IEC} 62443 \cite{IEC62443}, ISO/IEC 27001 \cite{ISO27001} and the \ac{NIST} Cybersecurity Framework 2.0 and Special Publication 800-53 \cite{NISTCSF2,NIST80053}. Two further sources are added. The first is ETSI EN 303 645 \cite{ETSI303645}, because the review found it to be the only baseline written at device level, used to define the minimum for procured cameras \cite{china_regulation}. The second is the \ac{NIS2} Directive \cite{NIS2Directive} and its Portuguese transposition \cite{DL125_2025}, which are the regulatory reason why customers will ask their suppliers for security evidence, but which set no technical controls of their own.
+
+The comparison is made by topic and not by standard. The twelve themes of Table~\ref{tab:threat_themes} are used as rows, so that every row can be traced to threats from Chapter~\ref{ch:threat_modelling}. For each theme, the corresponding provisions of each source are listed (Table~\ref{tab:comparison}) and then assessed on three points: whether the source covers the theme, at what level of detail, and to whom it is addressed.
+
+A control is retained for the checklist when it meets three conditions: (i) it answers at least one threat of Chapter~\ref{ch:threat_modelling}; (ii) it is supported by at least two of the sources, or by the device-level baseline; and (iii) a small installer can apply it and verify it on site, or hand it over to the customer in a verifiable way. Provisions that fail the third condition are not discarded, but they are recorded separately (Section~\ref{sec:std_selected}).
+
+\section{The Sources in Brief}\label{sec:std_sources}
+
+\textbf{IEC 62443} is a series of standards on the security of industrial automation and control systems \cite{IEC62443}, organised in four groups: general concepts, policies and procedures, system requirements and component requirements. Three parts matter here. Part 2-4 defines security requirements for service providers that integrate and maintain such systems, which is the closest the series comes to the role of the installer. Part 3-3 defines system security requirements (SR) in seven foundational requirements: identification and authentication control, use control, system integrity, data confidentiality, restricted data flow, timely response to events, and resource availability. Part 4-2 defines requirements for components. The field of application is industrial, so its use for video surveillance is by analogy; the review found it in only one study.
+
+\textbf{ISO/IEC 27001:2022} specifies the requirements of an information security management system and can be certified \cite{ISO27001}. Its Annex A lists 93 controls in four themes: organisational, people, physical and technological. It is written for the organisation that owns the information. For an installer it matters in two ways: as a source of controls on configuration, network security, logging and patching, and through the controls on supplier relationships, since the installer is a supplier of its customers.
+
+The \textbf{\ac{NIST}} sources have different levels. The Cybersecurity Framework 2.0 \cite{NISTCSF2} describes security outcomes in six functions (Govern, Identify, Protect, Detect, Respond and Recover), divided into categories and subcategories such as PR.AA for identity management, authentication and access control. It says what to achieve, not how. Special Publication 800-53 Revision 5 \cite{NIST80053} is a catalogue of controls in twenty families, with a technical level of detail, for example IA-5 on authenticator management or SC-7 on boundary protection. It was written for United States federal systems but is widely used as a reference.
+
+\textbf{ETSI EN 303 645} \cite{ETSI303645} is a baseline for consumer \ac{IoT} devices, addressed to manufacturers, with thirteen provisions. Those that matter here are no universal default passwords (5.1), vulnerability reporting (5.2), software updates (5.3), secure communication (5.5), minimised exposed attack surface (5.6) and ease of installation and maintenance (5.12). It is aimed at consumer devices, but its device-level provisions apply equally to the camera studied here, and it is the only source whose provisions can be checked on the device itself.
+
+\textbf{\ac{NIS2}} requires the entities in its scope to take measures that include supply chain security, basic cyber hygiene, vulnerability handling, cryptography, access control and asset management (Article 21), but leaves the technical choices to the entity and to the standards. A small installer may not be in scope itself but is likely to be a supplier of entities that are, and so to face requirements in contracts.
+
+\section{Comparison by Topic}\label{sec:std_comparison}
+
+Table~\ref{tab:comparison} shows, for each theme, the provisions of the four technical sources. A dash means that no specific provision was found. The identifiers are those of each source: SR for \ac{IEC} 62443-3-3 requirements, Annex A numbers for ISO/IEC 27001:2022, category and control identifiers for \ac{NIST}, and section numbers for ETSI EN 303 645.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Provisions of the sources for each theme of the threat model.}\label{tab:comparison}
+\begin{tabular}{@{}L{3.0cm}L{2.9cm}L{2.5cm}L{3.1cm}L{1.9cm}@{}}
+\toprule
+Theme & IEC 62443 & ISO/IEC 27001:2022 & NIST CSF 2.0; SP 800-53 & ETSI EN 303 645 \\
+\midrule
+Inventory and documentation & SR~7.8 (component inventory) & A.5.9 & ID.AM-01; CM-8 & -- \\
+Credentials and authentication & SR~1.1, SR~1.5 & A.5.17, A.8.5 & PR.AA-01, PR.AA-03; IA-2, IA-5 & 5.1 \\
+Access rights & SR~2.1 & A.5.15, A.5.18, A.8.2 & PR.AA-05; AC-6 & -- \\
+Secure configuration and exposed services & SR~7.6, SR~7.7 & A.8.9 & PR.PS-01; CM-6, CM-7 & 5.6 \\
+Network segmentation & SR~5.1, SR~5.2 & A.8.20, A.8.22 & PR.IR-01; SC-7 & -- \\
+Secure protocols and encryption & SR~3.1, SR~4.1, SR~4.3 & A.8.24 & PR.DS-02; SC-8, SC-13 & 5.5 \\
+Remote access & SR~1.13 & A.6.7, A.8.20 & AC-17; SC-7 & 5.6 \\
+Firmware and vulnerability management & SR~3.4; 62443-2-4 (patch management) & A.8.8 & PR.PS-02; SI-2 & 5.2, 5.3, 5.7 \\
+Logging, monitoring and time & SR~2.8, SR~2.11, SR~6.2 & A.8.15, A.8.16, A.8.17 & DE.CM-01; AU-2, AU-8, SI-4 & 5.10 (telemetry, partly) \\
+Physical protection & 62443-4-2 (tamper resistance and detection) & A.7.4, A.7.8 & PR.AA-06; PE-3 & 5.4 (partly) \\
+Suppliers and maintenance & 62443-2-4 (service providers); 62443-4-1 & A.5.19--A.5.22, A.7.13 & GV.SC; SR-3, MA-5 & 5.12 \\
+Availability and resilience & SR~7.1 & A.8.6 & PR.IR-03; SC-5 & 5.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Observations}\label{sec:std_observations}
+
+\paragraph{The sources agree on the topics.} Every theme is covered by at least 3 of the four sources, and 9 of the twelve by all four. The topics are the same as those of the recommendations found in the review: credentials, exposed services, segmentation, remote access, updates and monitoring. The disagreement is not about what to do but about how precisely it is stated.
+
+\paragraph{The level of detail differs.} \ac{NIST} CSF and ISO/IEC 27001 state outcomes for an organisation, such as managing configurations or monitoring networks. \ac{NIST} SP 800-53 and the \ac{IEC} 62443 requirements describe controls on a system. Only ETSI EN 303 645 states provisions on the device itself, such as the absence of a universal default password or the disabling of unused interfaces. This explains why it was the one used in the review to set a minimum for procured cameras.
+
+\paragraph{None is addressed to the installer.} ISO/IEC 27001 and the \ac{NIST} sources are addressed to the owner of the system, and ETSI EN 303 645 to the manufacturer. \ac{IEC} 62443-2-4 addresses service providers, but it defines a security programme that the provider must have in place, with many requirements about the organisation of the provider, which is out of proportion for a small installer. This confirms the gap identified in Chapter~\ref{ch:literature_review}: the standards say what has to be achieved but not who does what, at which stage of the installation.
+
+\paragraph{None states how to verify on site.} The provisions describe a requirement, not a test. A technician reading that a system must not use default passwords is not told how to confirm it. Providing a verification step for each item is therefore part of what the checklist adds.
+
+\paragraph{Applicability has to be stated.} \ac{IEC} 62443 was written for industrial systems and ETSI EN 303 645 for consumer devices, while a camera installed by a small installer sits in between. ISO/IEC 27001 and the \ac{NIST} sources are generic. The checklist therefore uses them as sources for control statements and does not claim conformity with any of them.
+
+\section{Controls Selected for the Checklist}\label{sec:std_selected}
+
+Applying the conditions of Section~\ref{sec:std_method} gives the 16 controls of Tables~\ref{tab:controls} and~\ref{tab:controls_b}, grouped by the phase in which they are carried out. The third column lists the threats of Chapter~\ref{ch:threat_modelling} that each control answers, and the last the provisions that support it. All the threats are answered by at least one control. For the denial-of-service threat T09 the installer's lever is limited to restricting who can reach the streaming service (C07), because the robustness of the service depends on the vendor.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Controls selected for the checklist (1 of 2): pre-installation, installation and commissioning, with the threats they answer and the provisions that support them.}\label{tab:controls}
+\begin{tabular}{@{}L{0.9cm}L{6.3cm}L{1.9cm}L{4.3cm}@{}}
+\toprule
+ID & Control & Threats & Supporting provisions \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Pre-installation}} \\
+C01 & Record model, serial number, firmware version and support status of the device, and check that a current firmware release is available before installing. & T04, T12 & ISO A.5.9; NIST ID.AM-01, CM-8; IEC SR~7.8; ETSI 5.3 \\\addlinespace[3pt]
+C02 & Plan the placement: separate network or VLAN for cameras, switch port, and a mounting position that is not within easy physical reach. & T19, T20, T21 & ISO A.7.8, A.8.22; NIST PR.IR-01, PE-3; IEC SR~5.1 \\\addlinespace[3pt]
+\midrule
+\multicolumn{4}{@{}l}{\textit{Installation and commissioning}} \\
+C03 & Commission the device on an isolated network, not on the customer's production network, until it has been hardened. & T02, T14, T19 & NIST SC-7; IEC SR~5.2; ISO A.8.22 \\\addlinespace[3pt]
+C04 & Set a unique, strong password before connecting the device to the customer's network, create separate accounts per role, and do not enable anonymous viewer or PTZ login. & T01, T06, T08 & ETSI 5.1; ISO A.5.17, A.8.5; NIST PR.AA-01, IA-5; IEC SR~1.1, SR~1.5 \\\addlinespace[3pt]
+C05 & Enable HTTPS for management, apply the connection policy to every user group, disallow unencrypted passwords, and install a signed certificate where possible. & T02, T03, T13 & ETSI 5.5; ISO A.8.24; NIST PR.DS-02, SC-8; IEC SR~3.1, SR~4.3 \\\addlinespace[3pt]
+C06 & Disable what is not needed: UPnP, NAT traversal, Bonjour, link-local address, SNMP v1/v2c, FTP server, ARP/Ping setting of the address, scripting, and unused cloud services. & T05, T07, T15, T16, T17 & ETSI 5.6; ISO A.8.9; NIST CM-7; IEC SR~7.7 \\\addlinespace[3pt]
+C07 & Require authentication for RTSP and snapshots, and restrict which hosts can reach the streaming ports. & T08, T09, T13 & ETSI 5.5, 5.6; NIST PR.AA-03; IEC SR~1.1, SR~3.1 \\\addlinespace[3pt]
+C08 & Restrict traffic to and from the camera: block outbound Internet access unless required, limit management access to named hosts (IP address filter or firewall), and use 802.1X where the switch supports it. & T14, T16, T19 & ISO A.8.20, A.8.22; NIST PR.IR-01, SC-7; IEC SR~5.1, SR~5.2 \\\addlinespace[3pt]
+C09 & Allow remote viewing and maintenance only through a VPN, never through port forwarding. & T15 & ISO A.6.7, A.8.20; NIST AC-17; IEC SR~1.13; ETSI 5.6 \\\addlinespace[3pt]
+C10 & Set the time zone and synchronise the clock with a controlled NTP source. & T18 & ISO A.8.17; NIST AU-8; IEC SR~2.11 \\\addlinespace[3pt]
+C11 & Configure the tampering detector with a notification, and protect stored recordings (recording lock, restricted share permissions). & T10, T11, T21 & ISO A.7.4; NIST PR.AA-06; IEC 62443-4-2; ETSI 5.4 \\\addlinespace[3pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Controls selected for the checklist (2 of 2): handover and maintenance.}\label{tab:controls_b}
+\begin{tabular}{@{}L{0.9cm}L{6.3cm}L{1.9cm}L{4.3cm}@{}}
+\toprule
+ID & Control & Threats & Supporting provisions \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Handover}} \\
+C12 & Hand over credentials through a secure channel, deliver an up-to-date record of devices, versions, open ports and accounts, and have the customer confirm the administrator password. & T01, T22 & ISO A.5.9, A.5.17; NIST ID.AM-01, PR.AA-01; IEC 62443-2-4; ETSI 5.12 \\\addlinespace[3pt]
+C13 & Enable and test logging at a level that records successful as well as failed access, and name who holds administrator access. & T06 & ISO A.8.15, A.8.16; NIST DE.CM-01, AU-2; IEC SR~2.8, SR~6.2; ETSI 5.10 \\\addlinespace[3pt]
+\midrule
+\multicolumn{4}{@{}l}{\textit{Maintenance}} \\
+C14 & Update firmware on a schedule and after vendor advisories, using only files from the vendor's website, and record the version installed. & T04, T12 & ISO A.8.8; NIST PR.PS-02, SI-2; IEC SR~3.4, 62443-2-4; ETSI 5.2, 5.3 \\\addlinespace[3pt]
+C15 & Check the configuration again after every upgrade, reset or replacement, and repeat the port scan against the baseline recorded at commissioning. & T05, T06, T07 & ISO A.8.9, A.8.32; NIST PR.PS-01, CM-6; IEC SR~7.6 \\\addlinespace[3pt]
+C16 & Control maintenance access: verify the identity of the technician, remove temporary accounts and access after each visit. & T22, T23 & ISO A.5.19--A.5.22, A.7.13; NIST GV.SC, MA-5; IEC 62443-2-4 \\\addlinespace[3pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+Some provisions of the sources were not retained because they fail the third condition. Organisation-level requirements, such as establishing an information security management system, carrying out an organisation-wide risk assessment or defining an incident response plan, concern the company and not the installation. Provisions on how the manufacturer develops its product, such as secure development (\ac{IEC} 62443-4-1) or software integrity (ETSI 5.7), cannot be checked on site; they can only be taken into account when choosing equipment, which is a procurement matter that the checklist can mention but not verify. These provisions are not irrelevant for the company, and the conclusions of this work can refer to them as recommendations.
+
+\section{Chapter Summary}\label{sec:std_chapter_summary}
+
+The sources compared agree on the topics that matter for the security of an installed camera, but they state them at different levels, address them to owners or manufacturers and not to installers, and do not say how to verify them on site. From the comparison, 16 controls were selected and traced to the threats they answer and to the provisions that support them. Chapter~\ref{ch:checklist} turns them into checklist items, each with the reason for the item, the step to verify it and the party responsible, and Chapter~\ref{ch:traffic_analysis} tests on the laboratory device the items that can be checked on the network.

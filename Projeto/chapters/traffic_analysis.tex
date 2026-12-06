@@ -1,0 +1,154 @@
+\chapter{Network Traffic Analysis and Security Validation}\label{ch:traffic_analysis}
+
+This chapter reports the technical case study announced in Section~\ref{sec:objectives}: the baseline assessment, hardening and verification of the \ac{IP} camera lent by the company, an AXIS M3004-V fixed dome network camera. The work follows the methodology of Chapter~\ref{ch:threat_modelling} and Chapter~\ref{ch:standards}: each finding is linked to the threat it confirms or discards, and each hardening action is linked to the control it implements. Unlike most of the studies reviewed in Chapter~\ref{ch:state_of_the_art}, which list mitigations without re-testing them (Section~\ref{sec:slr_discussion}), every control applied here is followed by a verification step, so that the checklist states not only what to do but how to confirm it worked.
+
+\section{Test Environment and Method}\label{sec:ta_method}
+
+The device under test is an AXIS M3004-V, a fixed-dome network camera that reached end of support on 31 August 2021, running the last firmware released for the model (5.51.7.6). The device was commissioned on an isolated laboratory network consisting of a single laptop connected to the camera through a \ac{PoE} injector, with no switch, router or Internet uplink, so that neither DHCP nor DNS services were available during testing; this matches control C03 (commission on an isolated network before hardening) and avoided any effect on a production network, in line with the scope defined in Section~\ref{sec:scope}. Two tools were used throughout: Wireshark, to capture and inspect traffic at the packet level, and Nmap, to enumerate open ports and services from outside the device. Both are the most common tools in the studies reviewed (Section~\ref{sec:slr_rq4}), which keeps the method comparable with current practice. Packet captures were additionally processed with a Python script using Scapy, to search programmatically for clear-text protocol markers and to extract application-layer content, where this gave more reliable results than manual inspection.
+
+The device was returned to a known, factory-default state with a full hardware reset (power-off, press-and-hold the reset button, reconnect power while holding, release after the amber indicator flash, wait for a steady green status light) before the baseline assessment, so that the findings in Section~\ref{sec:ta_baseline} reflect the device's default configuration rather than any prior use. All subsequent work in this chapter was carried out from that known baseline onward.
+
+\section{Baseline Assessment}\label{sec:ta_baseline}
+
+\subsection{Network Footprint Before Hardening}\label{sec:ta_baseline_scan}
+
+An initial port scan (\texttt{nmap -p- -sV -sC}) and a UDP scan of the discovery and management ports (\texttt{nmap -sU -p 161,1900,5353,3702 -sV}) were run against the factory-default device. Table~\ref{tab:ta_baseline_ports} summarises the result.
+
+\begin{table}[htbp]
+\centering
+\caption{Open ports and services found on the factory-default device.}\label{tab:ta_baseline_ports}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l l l p{5.6cm}@{}}
+\toprule
+\textbf{Port} & \textbf{Protocol} & \textbf{State} & \textbf{Notes} \\
+\midrule
+21/tcp & FTP & Open & Legacy firmware/application upload service, unauthenticated by default on this firmware. \\
+80/tcp & HTTP & Open & Management interface; Digest authentication (MD5), but all traffic in clear text. \\
+554/tcp & RTSP & Open & Live video streaming. \\
+161/udp & SNMP & Closed & Verified closed on this unit; documented as a risk (T07) if enabled. \\
+1900/udp & UPnP/SSDP & Open & Device discovery advertised on the network. \\
+3702/udp & WS-Discovery (ONVIF) & Open{\textbar}filtered & No response to probe; ambiguous for UDP. \\
+5353/udp & mDNS/Bonjour & Open{\textbar}filtered & No response to probe; ambiguous for UDP. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the device's web interface, \ac{AVHS} (the vendor's cloud-hosting integration) was found enabled by default, with ``One-click enabled'' selected (Figure~\ref{fig:ta_avhs_default}); this is the exposure that threat T16/T17 describe. HTTPS was not enabled, and the password type allowed both encrypted and unencrypted authentication.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/ta_avhs_default.png}
+\caption{Basic TCP/IP settings on the factory-default device: AVHS enabled by default.}\label{fig:ta_avhs_default}
+\end{figure}
+
+\subsection{Traffic Captured During Default Operation}\label{sec:ta_baseline_traffic}
+
+A capture of a login and a live-view session against the factory-default device (45\,619 packets, 31~seconds) showed a single long-lived \ac{HTTP} connection carrying the \texttt{/mjpg/video.mjpg} \ac{MJPEG} stream (43.3~MB). The login itself used \ac{HTTP} Digest authentication (\texttt{username="root"}, realm tied to the device's serial number), which keeps the password itself out of the capture but exposes a per-request cryptographic proof over an otherwise unencrypted connection -- consistent with threat T03. Every other byte of the connection, including the full video stream, was transmitted in clear text. Figure~\ref{fig:ta_digest_capture} shows the filtered Digest authentication exchange.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/ta_digest_capture.png}
+\caption{HTTP Digest authentication exchange captured in clear text (factory-default configuration).}\label{fig:ta_digest_capture}
+\end{figure}
+
+To make the consequence of this concrete rather than theoretical, a complete \ac{JPEG} frame was reconstructed programmatically from the captured stream by locating the start-of-image and end-of-image markers (\texttt{0xFFD8}/\texttt{0xFFD9}) inside the reassembled \ac{TCP} payload. Figure~\ref{fig:ta_jpeg_frame} is that frame: a benign scene in this lab setting, but proof that any party able to observe the network path, not only the credentials, can reconstruct the live video without needing to break any cryptography, which is the behaviour described by threat T13.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/ta_jpeg_frame.jpg}
+\caption{A single video frame reconstructed from the unencrypted \ac{MJPEG} stream, demonstrating threat T13.}\label{fig:ta_jpeg_frame}
+\end{figure}
+
+Threat T07 (default SNMP community strings) could not be confirmed on this unit: SNMP responded as closed in both the baseline and the post-hardening scan, which contradicts the vendor manual's description of the service as present and indicates it is already disabled in this firmware build by default. This is recorded as a finding in its own right: the checklist should still require verifying this on site, since it is a configuration default that could change between firmware versions, rather than assuming it from this result.
+
+\section{Hardening Actions Applied}\label{sec:ta_hardening}
+
+Starting from the factory-default baseline, the controls of Chapter~\ref{ch:standards} were applied in the order given by the checklist phases. Table~\ref{tab:ta_hardening} summarises the actions and the controls they implement.
+
+\begin{table}[htbp]
+\centering
+\caption{Hardening actions applied to the test device, with the control each implements.}\label{tab:ta_hardening}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{6.4cm} l p{3.6cm}@{}}
+\toprule
+\textbf{Action} & \textbf{Control} & \textbf{Threats addressed} \\
+\midrule
+Set a unique, randomly generated password ($\geq$16 characters, no composition rules, following \ac{NIST} SP~800-63B-4 \parencite{NIST80063B}) on the \texttt{root} account & C04 & T01 \\
+Created a separate Viewer-role account for day-to-day use, with no PTZ/operator rights & C04 & T06, T08 \\
+Enabled HTTPS with a self-signed certificate; set the password type to ``Encrypted only'', removing the unencrypted fallback & C05 & T02, T03 \\
+Disabled \ac{AVHS}, \ac{UPnP}, Bonjour and the \ac{FTP} server & C06 & T05, T15, T16, T17 \\
+Configured the IP address filter to allow management access only from the technician's host & C08 & T14, T16, T19 \\
+Configured and verified an event rule that generates a notification on camera tampering (lens obstruction) and on live-stream access & C13 & T06 \\
+Set the device clock to synchronise with the commissioning host, given the absence of a reachable \ac{NTP} server on the isolated segment & C13 (supporting) & T06, T18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two of these steps are worth describing in more detail because they surfaced issues that were not visible from configuration alone.
+
+\paragraph{Verifying that logging is not just configured, but working.} Control C13 requires logging to be enabled and tested, not only switched on. An event rule was configured to send an \ac{HTTP} notification to a listener on the technician's own host whenever the tampering detector or the live-view-access detector fired. The first attempts failed silently: the device reported a generic connection error that textually suggested a \ac{DNS} problem, although the target was a literal IP address. A packet capture of the failed attempt showed the camera retransmitting unanswered \ac{TCP} SYN segments to the listener, which excluded \ac{DNS} and identified the real cause as the host firewall silently dropping the inbound connection on an unclassified network profile. Once a scoped inbound firewall rule was added for the test listener's port, both the tampering and the live-view-access rules produced a verifiable notification carrying a correct timestamp, confirming the full chain from detector to logged event. This is recorded as a methodological finding in Section~\ref{sec:ta_limitations}, since the same gap -- a nominally configured control that does not actually function until checked end to end -- is exactly what the literature review found to be rare in the studies surveyed (Section~\ref{sec:slr_discussion}, gap~4).
+
+\paragraph{Time synchronisation on an isolated network.} The device was initially left on its default time mode, ``synchronise with \ac{NTP} server'', with no server configured; because the laboratory segment has no \ac{DHCP} or \ac{NTP} service, the clock was found to have drifted by approximately two hours from real time when checked during verification (Section~\ref{sec:ta_verification}). The time mode was changed to ``synchronise with commissioning host'', which is the appropriate choice for an isolated test network and is noted as a condition to revisit with the customer's own \ac{NTP} server at a real deployment.
+
+\section{Post-Hardening Verification}\label{sec:ta_verification}
+
+Every applied control was re-tested rather than assumed to work, following the checklist's verification phase. Table~\ref{tab:ta_verification} summarises the result of each test.
+
+\begin{table}[htbp]
+\centering
+\caption{Post-hardening verification results.}\label{tab:ta_verification}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{3.6cm} p{8cm} l@{}}
+\toprule
+\textbf{Test} & \textbf{Result} & \textbf{Outcome} \\
+\midrule
+TCP port scan & FTP (21/tcp) closed after disabling the service; HTTP, HTTPS and RTSP remain open as required for management and streaming. & Pass \\
+UDP port scan & SNMP and UPnP respond as closed. WS-Discovery and mDNS still show an ambiguous \mbox{open\textbar filtered} state; no configuration option to fully disable the underlying \ac{ONVIF} service was found on this firmware, and no \ac{ONVIF} user account is provisioned. & Partial, documented limitation \\
+IP address filter & A request from a non-listed address timed out; the listed management address continued to work. & Pass \\
+Default credentials & Login with the original factory default no longer succeeds. & Pass \\
+Clear-text exposure & A full login-and-browsing session was captured over \ac{HTTPS} (41\,990 packets, 61~seconds); zero plaintext \ac{HTTP}-like payloads were found by the same packet-level search applied to the baseline capture. & Pass \\
+\ac{TLS} version & Both the Client Hello and Server Hello negotiate \ac{TLS}~1.2; the firmware does not support \ac{TLS}~1.3. & Pass (device ceiling) \\
+Tampering and access logging & Covering the lens for more than the 20-second threshold, and opening live view, each produced a timestamped notification at the configured listener. & Pass \\
+Account lockout & Ten consecutive failed login attempts on the \texttt{root} account produced no delay, warning or lockout. & Fail -- residual risk \\
+Clock synchronisation & After correcting the time mode, the device clock matched the commissioning host within one second. & Pass (after fix) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The account-lockout gap deserves comment because the device offers no configuration option to change it: there is no setting, on this firmware, that introduces a delay or a lockout after repeated failed logins. This is treated as a residual risk rather than an open item, mitigated by the other controls already applied: a strong, randomly generated password (C04) makes online brute-forcing computationally impractical even without a lockout, and the IP address filter (C08) limits who can attempt a login at all. The checklist records this combination explicitly rather than treating the absence of lockout as solved.
+
+\section{Mapping to the Threat Model}\label{sec:ta_mapping}
+
+Table~\ref{tab:ta_threat_mapping} consolidates how the threats identified in Chapter~\ref{ch:threat_modelling} as verifiable on the network (T02, T03, T13, T16 and T17) were confirmed or discarded, together with the additional threats exercised during hardening and verification.
+
+\begin{table}[htbp]
+\centering
+\caption{Disposition of the network-observable threats after the case study.}\label{tab:ta_threat_mapping}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l p{10.4cm} l@{}}
+\toprule
+\textbf{Threat} & \textbf{Disposition} & \textbf{Status} \\
+\midrule
+T01 & Default \texttt{root} credentials confirmed exploitable at baseline; closed by C04, verified by re-test. & Confirmed, mitigated \\
+T02/T03 & Clear-text Digest authentication and unencrypted session traffic confirmed by capture; eliminated by C05, verified by a clean post-hardening capture. & Confirmed, mitigated \\
+T06 & No attributable logging at baseline; event-based notification configured and verified end to end. & Confirmed, mitigated \\
+T07 & SNMP default community risk could not be reproduced; service closed by default on this firmware build. & Discarded on this unit \\
+T13 & Unencrypted video stream confirmed by frame reconstruction; eliminated by C05. & Confirmed, mitigated \\
+T15/T16/T17 & \ac{AVHS}, \ac{UPnP}, Bonjour and \ac{FTP} confirmed enabled by default; disabled by C06. \ac{ONVIF}/\ac{WS}-Discovery could not be fully disabled; mitigated by the absence of provisioned \ac{ONVIF} accounts. & Confirmed, partially mitigated \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations and Lessons Learned}\label{sec:ta_limitations}
+
+The case study is limited to a single, out-of-support device and an isolated laboratory network, so the results should be read, as stated in Section~\ref{sec:scope}, as illustrative rather than representative. Three further limitations are specific to this chapter. First, the account-lockout gap and the \ac{ONVIF}/\ac{WS}-Discovery exposure are firmware limitations that the installer cannot close through configuration alone, and are recorded in the checklist as residual risks with compensating controls rather than as resolved items. Second, the absence of \ac{DHCP} and \ac{DNS} on the isolated test segment caused two settings (\ac{NTP} synchronisation and, transiently, the event-notification listener) to behave differently than they would on a normally provisioned network; both are noted in the checklist as conditions to re-check at a real deployment, where these services are normally available. Third, and more generally, the firewall issue described in Section~\ref{sec:ta_hardening} is itself a finding worth generalising: a control that is configured correctly in the device's interface is not the same as a control that has been shown to work end to end, and the checklist's verification phase exists specifically to catch this difference.
+
+One further observation, incidental to the technical testing but directly relevant to the checklist's guidance on credential handling (Section~\ref{sec:slr_rq5}, theme ``Credentials''), concerns operator practice rather than the device itself: a password typed by mistake into a web browser's address bar can be retained in the browser's history and offered back as an autocomplete suggestion, and, if the input does not resolve to a valid address, may be transmitted to the browser's default search provider as a search query. This is not a vulnerability of the camera, but it is a realistic way in which a technician could leak a credential despite every device-side control being correctly configured. The checklist's password-handling guidance (Chapter~\ref{ch:standards}, control C04) is extended with an explicit instruction to enter credentials only through a password manager's autofill, never by typing them into a browser's address or search bar.
+
+\section{Chapter Summary}\label{sec:ta_summary}
+
+The case study confirmed, on a real device, five of the threats identified in Chapter~\ref{ch:threat_modelling} as verifiable on the network: default credentials (T01), clear-text management and video traffic (T02, T03, T13), weak attributability of administrative actions (T06), and exposure through enabled-by-default discovery and cloud-hosting services (T15--T17). One threat (T07) was not reproduced on this firmware build. Applying the corresponding controls from Chapter~\ref{ch:standards} and re-testing each one closed all but two items, which are carried forward as documented residual risks with compensating controls: the absence of account lockout and the partial exposure of the \ac{ONVIF} discovery service. The verification process itself surfaced a methodological finding -- that a configured control still needs to be shown to work end to end -- which is reflected in the checklist's structure. These results are the evidence base for the camera-related items of the installation and maintenance checklist; the corresponding items for access control equipment are reported in Chapter~\ref{ch:access_control}.
