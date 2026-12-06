@@ -4,7 +4,7 @@
 
 \chapter{Standards and Controls Comparison}\label{ch:standards}
 
-The review of Chapter~\ref{ch:literature_review} found that standards are cited as background but rarely turned into steps that a technician can perform, and the threat model of Chapter~\ref{ch:threat_modelling} produced a list of threats that the checklist has to address. This chapter compares the standards and frameworks named in the project proposal by topic, to find out what each one asks for on the themes of the threat model, and selects the controls that belong in the checklist.
+The review of Chapter~\ref{ch:state_of_the_art} found that standards are cited as background but rarely turned into steps that a technician can perform, and the threat model of Chapter~\ref{ch:threat_modelling} produced a list of threats that the checklist has to address. This chapter compares the standards and frameworks named in the project proposal by topic, to find out what each one asks for on the themes of the threat model, and selects the controls that belong in the checklist.
 
 \section{Selection and Method}\label{sec:std_method}
 
@@ -59,7 +59,7 @@ Availability and resilience & SR~7.1 & A.8.6 & PR.IR-03; SC-5 & 5.9 \\
 
 \paragraph{The level of detail differs.} \ac{NIST} CSF and ISO/IEC 27001 state outcomes for an organisation, such as managing configurations or monitoring networks. \ac{NIST} SP 800-53 and the \ac{IEC} 62443 requirements describe controls on a system. Only ETSI EN 303 645 states provisions on the device itself, such as the absence of a universal default password or the disabling of unused interfaces. This explains why it was the one used in the review to set a minimum for procured cameras.
 
-\paragraph{None is addressed to the installer.} ISO/IEC 27001 and the \ac{NIST} sources are addressed to the owner of the system, and ETSI EN 303 645 to the manufacturer. \ac{IEC} 62443-2-4 addresses service providers, but it defines a security programme that the provider must have in place, with many requirements about the organisation of the provider, which is out of proportion for a small installer. This confirms the gap identified in Chapter~\ref{ch:literature_review}: the standards say what has to be achieved but not who does what, at which stage of the installation.
+\paragraph{None is addressed to the installer.} ISO/IEC 27001 and the \ac{NIST} sources are addressed to the owner of the system, and ETSI EN 303 645 to the manufacturer. \ac{IEC} 62443-2-4 addresses service providers, but it defines a security programme that the provider must have in place, with many requirements about the organisation of the provider, which is out of proportion for a small installer. This confirms the gap identified in Chapter~\ref{ch:state_of_the_art}: the standards say what has to be achieved but not who does what, at which stage of the installation.
 
 \paragraph{None states how to verify on site.} The provisions describe a requirement, not a test. A technician reading that a system must not use default passwords is not told how to confirm it. Providing a verification step for each item is therefore part of what the checklist adds.
 

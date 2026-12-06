@@ -1,6 +1,6 @@
 \chapter{Access Control Case Study}\label{ch:access_control}
 
-The systematic review of Chapter~\ref{ch:literature_review} found no recent study addressing electronic access control, and the \ac{STRIDE} model of Chapter~\ref{ch:threat_modelling} was therefore scoped to \ac{IP} cameras alone. During the project, the cooperating company made a second piece of equipment available: a Dahua ASC3202B two-door access controller with one ASR1200E Wiegand card reader. This chapter reports an exploratory case study on that device, built on the same baseline-harden-verify logic used for the camera in Chapter~\ref{ch:traffic_analysis}, but lighter in scope: it is not backed by a systematic review or a full \ac{STRIDE} model, and its findings are reported as a second, independent data point for the checklist rather than as confirmation or refutation of a pre-registered threat list. Because of time constraints, only one of the controller's two reader inputs was wired and tested; this is stated here as the scope of the test and is not elaborated further.
+The systematic review of Chapter~\ref{ch:state_of_the_art} found no recent study addressing electronic access control, and the \ac{STRIDE} model of Chapter~\ref{ch:threat_modelling} was therefore scoped to \ac{IP} cameras alone. During the project, the cooperating company made a second piece of equipment available: a Dahua ASC3202B two-door access controller with one ASR1200E Wiegand card reader. This chapter reports an exploratory case study on that device, built on the same baseline-harden-verify logic used for the camera in Chapter~\ref{ch:traffic_analysis}, but lighter in scope: it is not backed by a systematic review or a full \ac{STRIDE} model, and its findings are reported as a second, independent data point for the checklist rather than as confirmation or refutation of a pre-registered threat list. Because of time constraints, only one of the controller's two reader inputs was wired and tested; this is stated here as the scope of the test and is not elaborated further.
 
 \section{Test Environment and Method}\label{sec:ac_method}
 
@@ -31,6 +31,14 @@ Purple & 485B & Unused (reader run in Wiegand mode) \\
 \centering
 \includegraphics[width=0.55\textwidth]{figures/ac_cable_diagram.png}
 \caption{Controller-generated cable connection diagram for Door1, showing the Reader1 terminal block used to wire the ASR1200E reader.}\label{fig:ac_cable_diagram}
+\end{figure}
+
+Figure~\ref{fig:ac_physical_setup} shows the resulting physical setup: the ASR1200E reader wired to the Reader1 terminal block as described in Table~\ref{tab:ac_wiring}, with the Reader2 and \texttt{AUX} blocks left unused, and the controller powered through a \ac{PoE}+ injector.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/ac_physical_setup.png}
+\caption{The ASR1200E reader wired to the Reader1 terminal block of the ASC3202B controller, with the Reader2 and AUX blocks left unused and the controller powered over Ethernet through a PoE+ injector.}\label{fig:ac_physical_setup}
 \end{figure}
 
 The controller was discovered and initialised with Dahua's ConfigTool, and administered thereafter through its built-in web interface, which exposes a \ac{JSON}-\ac{RPC} \ac{API} under plain \ac{HTTP}. As in Chapter~\ref{ch:traffic_analysis}, Wireshark was used to capture and inspect this administrative traffic; the captures analysed in Section~\ref{sec:ac_webauth} cover a normal login, a deliberate brute-force lockout attempt, and the authenticated session that follows a successful login.

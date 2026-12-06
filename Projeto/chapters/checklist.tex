@@ -1,0 +1,95 @@
+\chapter{Installation and Maintenance Checklist}\label{ch:checklist}
+
+Chapter~\ref{ch:standards} selected 16 controls, traced to the threats of Chapter~\ref{ch:threat_modelling} and to the provisions of the standards compared. This chapter turns those controls into the project's final deliverable: a checklist a small installer can carry on site, organised by the same four phases (pre-installation, installation and commissioning, handover, maintenance), with each item stated as an action, the reason it is there, how to verify it, and who is responsible for it. Where an item was actually tested in the camera case study (Chapter~\ref{ch:traffic_analysis}) or the access-control case study (Chapter~\ref{ch:access_control}), the verification step given here is the one that was carried out and confirmed to work, not a theoretical description; where an item was not tested in either case study, this is stated plainly rather than implied.
+
+\section{Pre-installation}\label{sec:cl_pre}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Checklist items for the pre-installation phase.}\label{tab:checklist_pre}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{0.7cm}L{3.4cm}L{3.2cm}L{4.2cm}L{1.6cm}@{}}
+\toprule
+ID & Item & Reason & How to verify & Responsible \\
+\midrule
+C01 & Record model, serial number and firmware version; check that a current firmware release is available before installing. & An out-of-date or unsupported device cannot be patched, and an unrecorded baseline makes later checks impossible (T04, T12). & Read the model, serial number and firmware version from the device's own interface or label, and compare the firmware against the vendor's current release page. & Installer \\\addlinespace[3pt]
+C02 & Plan the placement: separate network or \ac{VLAN} for cameras, a defined switch port, and a mounting position not within easy physical reach. & Limits lateral movement from a compromised device and reduces the physical attack surface (T19, T20, T21). & Confirm the \ac{VLAN}/port assignment with the customer's network documentation or switch configuration before cabling; confirm the mounting height or enclosure on site. & Installer (network assignment agreed with customer) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Installation and Commissioning}\label{sec:cl_install}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Checklist items for the installation and commissioning phase (1 of 2).}\label{tab:checklist_install_a}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{0.7cm}L{3.4cm}L{3.2cm}L{4.2cm}L{1.6cm}@{}}
+\toprule
+ID & Item & Reason & How to verify & Responsible \\
+\midrule
+C03 & Commission the device on an isolated network, not on the customer's production network, until it has been hardened. & Prevents an unhardened device from being reachable, or reachable from, the production network during setup (T02, T14, T19). & Confirm the commissioning laptop/device has no uplink to the customer's live network, as done for both devices in this project (Section~\ref{sec:ta_method}, Section~\ref{sec:ac_method}). & Installer \\\addlinespace[3pt]
+C04 & Set a unique, strong password before connecting to the customer's network; create separate accounts per role; do not enable anonymous or unrestricted login. & Removes the single most exploited weakness found in the literature and in both case studies (T01, T06, T08). & Confirm the original factory default no longer logs in, and that a separate, lower-privilege account exists for day-to-day use. Verified on the camera (Table~\ref{tab:ta_verification}, Figure~\ref{fig:ta_viewer_account}) and on the controller, where this step is additionally enforced by the device itself before any other action is possible (Section~\ref{sec:ac_commissioning}). & Installer \\\addlinespace[3pt]
+C05 & Enable \ac{HTTPS} for management, apply the connection policy to every user group, disallow unencrypted passwords, and install a certificate where possible. & Stops credentials and configuration from crossing the network in clear text (T02, T03, T13). & Re-run a port scan and confirm \ac{HTTP} is closed or redirects, and that a full login-and-browsing session shows no clear-text payloads. Verified on the camera (Table~\ref{tab:ta_verification}). Not available as a toggle on the access-control device tested, which instead encrypts the login and the configuration channel by its own design (Section~\ref{sec:ac_webauth}) while leaving the session cookie and the live event stream unencrypted; this difference is recorded as a residual risk rather than resolved. & Installer \\\addlinespace[3pt]
+C06 & Disable what is not needed: \ac{UPnP}, NAT traversal, Bonjour, link-local addressing, SNMP v1/v2c, the \ac{FTP} server, scripting, and unused cloud services. & A device left in its default state exposes services and advertises itself to the whole network segment (T05, T07, T15, T16, T17). & Repeat the baseline port scan after disabling these services and confirm each one closes. Verified on the camera (Table~\ref{tab:ta_verification}); the \ac{ONVIF}/WS-Discovery service could not be fully disabled on this firmware and is carried forward as a documented, partially mitigated exposure. & Installer \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Checklist items for the installation and commissioning phase (2 of 2).}\label{tab:checklist_install_b}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{0.7cm}L{3.4cm}L{3.2cm}L{4.2cm}L{1.6cm}@{}}
+\toprule
+ID & Item & Reason & How to verify & Responsible \\
+\midrule
+C07 & Require authentication for video streams and snapshots, and restrict which hosts can reach the streaming ports. & Prevents live video from being viewed without credentials, the exact weakness most reported in the literature (T08, T09, T13). & Attempt an anonymous stream request and confirm it is refused; attempt a request from a host outside the allowed list and confirm it fails. The host-restriction half of this item was verified on the camera (Table~\ref{tab:ta_verification}, IP address filter test). & Installer \\\addlinespace[3pt]
+C08 & Restrict traffic to and from the device: block unneeded outbound Internet access, limit management access to named hosts, and use 802.1X where the switch supports it. & Reduces what a compromised device can reach and who can reach it (T14, T16, T19). & Confirm a request from a non-listed management address times out while the listed one still works, as verified on the camera (Table~\ref{tab:ta_verification}). The 802.1X option was not available on the isolated test network used for either case study and remains to be verified at a real deployment. & Installer, with the customer's network team for 802.1X \\\addlinespace[3pt]
+C09 & Allow remote viewing and maintenance only through a \ac{VPN}, never through port forwarding. & Port forwarding is how exposed cameras are found by Internet-wide scans in the reviewed literature (T15). & Confirm no port-forwarding rule exists on the customer's gateway for the device, and that remote access requires the \ac{VPN} to be active first. Not empirically tested in either case study, since both were run on an isolated network with no gateway; to be confirmed at the customer's premises. & Installer and customer (gateway owner) \\\addlinespace[3pt]
+C10 & Set the time zone and synchronise the clock with a controlled \ac{NTP} source. & Unreliable timestamps undermine every log and recording (T18). & Compare the device clock against a trusted source after synchronisation. Verified on the camera after correcting an initial drift caused by the absence of \ac{NTP} on the isolated test segment (Section~\ref{sec:ta_hardening}); on a real deployment the customer's own \ac{NTP} server should be used instead of the commissioning host. & Installer \\\addlinespace[3pt]
+C11 & Configure the tampering/alarm input with a notification, and protect stored recordings (recording lock, restricted share permissions). & Physical interference with the device should be detected and recorded, not just physically resisted (T10, T11, T21). & Trigger the tamper condition and confirm a timestamped notification is produced end to end, not only that the option is switched on. Verified on the camera (Figure~\ref{fig:ta_tamper_verified}); could not be reliably reproduced on the access-control reader's \texttt{CASE} input within the time available and is carried forward as untested (Section~\ref{sec:ac_limitations}). & Installer \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Handover}\label{sec:cl_handover}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Checklist items for the handover phase.}\label{tab:checklist_handover}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{0.7cm}L{3.4cm}L{3.2cm}L{4.2cm}L{1.6cm}@{}}
+\toprule
+ID & Item & Reason & How to verify & Responsible \\
+\midrule
+C12 & Hand over credentials through a secure channel, deliver an up-to-date record of devices, versions, open ports and accounts, and have the customer confirm the administrator password. & Insecure or informal handover is how credentials leak after an otherwise correctly hardened installation (T01, T22). & Confirm the customer can log in with the handed-over credentials before the installer leaves, and that the device record matches what was actually configured. This is a procedural item, not one exercised in either technical case study. & Installer and customer \\\addlinespace[3pt]
+C13 & Enable and test logging at a level that records successful as well as failed access, and name who holds administrator access. & Accountability depends on logs that actually capture events end to end, not only on the setting being switched on (T06). & Trigger a representative event and confirm it is logged with a correct timestamp. Verified on the camera, where a firewall issue initially prevented notifications from arriving despite being correctly configured (Section~\ref{sec:ta_hardening}), and on the access-control device, where the Access Monitoring log and the account-lockout mechanism were both confirmed to record events correctly (Table~\ref{tab:ac_verification}). & Installer \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Maintenance}\label{sec:cl_maintenance}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Checklist items for the maintenance phase.}\label{tab:checklist_maintenance}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{0.7cm}L{3.4cm}L{3.2cm}L{4.2cm}L{1.6cm}@{}}
+\toprule
+ID & Item & Reason & How to verify & Responsible \\
+\midrule
+C14 & Update firmware on a schedule and after vendor advisories, using only files from the vendor's website, and record the version installed. & Firmware is rarely updated automatically, so known flaws can persist indefinitely after commissioning (T04, T12). & Compare the installed version against the vendor's advisory page at each scheduled visit and record the result against the baseline from C01. Procedural; not exercised within the timeframe of either case study. & Installer \\\addlinespace[3pt]
+C15 & Check the configuration again after every upgrade, reset or replacement, and repeat the port scan against the baseline recorded at commissioning. & An upgrade or reset can silently revert hardening settings to their defaults. & Compare a fresh port scan and configuration review against the baseline tables produced at commissioning (Table~\ref{tab:ta_baseline_ports} for the camera). Procedural; to be repeated at the next scheduled visit. & Installer \\\addlinespace[3pt]
+C16 & Control maintenance access: verify the identity of the technician, and remove temporary accounts and access after each visit. & Prevents the installation and maintenance process itself from becoming an attack path (T22, T23). & Confirm no account created for a one-off visit remains active afterwards. Procedural; not exercised in either case study. & Installer and company \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Which Items Were Actually Verified}\label{sec:cl_status}
+
+Of the 16 items, 9 (C01, C03, C04, C05, C06, C07 in part, C10, C11 in part, C13) were exercised directly in one or both of the technical case studies and have a concrete, repeatable verification step behind them; C08 and C11 were verified in part, with one sub-check (802.1X, the tamper input on the controller) left untested; and C02, C09, C12, C14, C15 and C16 are procedural items that depend on the customer's premises, the maintenance contract or the handover meeting, and were not exercised as part of either case study. This split is stated explicitly rather than left implicit, in line with the methodological finding of Chapter~\ref{ch:traffic_analysis} (Section~\ref{sec:ta_limitations}): a checklist item that has not been shown to work end to end is not the same as one that has, and a technician using this checklist on a real installation should still carry out the untested items' verification steps themselves rather than assume they transfer unchanged from this project's laboratory conditions.
+
+\section{Chapter Summary}\label{sec:cl_chapter_summary}
+
+The 16 controls selected in Chapter~\ref{ch:standards} were turned into a checklist of items grouped by phase, each with a stated reason, a verification step and a responsible party. Most items were exercised directly in the camera or access-control case studies and carry a verification step confirmed to work in practice; the remainder are procedural items, tied to the customer's premises or to the handover and maintenance relationship, that this project did not have the opportunity to exercise directly. Chapter~\ref{ch:validation} reports how far this checklist was, in practice, checked against the company's own experience.
