@@ -4,9 +4,35 @@ This chapter reports the technical case study announced in Section~\ref{sec:obje
 
 \section{Test Environment and Method}\label{sec:ta_method}
 
-The device under test is an AXIS M3004-V, a fixed-dome network camera that reached end of support on 31 August 2021, running the last firmware released for the model (5.51.7.6). The device was commissioned on an isolated laboratory network consisting of a single laptop connected to the camera through a \ac{PoE} injector, with no switch, router or Internet uplink, so that neither DHCP nor DNS services were available during testing; this matches control C03 (commission on an isolated network before hardening) and avoided any effect on a production network, in line with the scope defined in Section~\ref{sec:scope}. Two tools were used throughout: Wireshark, to capture and inspect traffic at the packet level, and Nmap, to enumerate open ports and services from outside the device. Both are the most common tools in the studies reviewed (Section~\ref{sec:slr_rq4}), which keeps the method comparable with current practice. Packet captures were additionally processed with a Python script using Scapy, to search programmatically for clear-text protocol markers and to extract application-layer content, where this gave more reliable results than manual inspection.
+The device under test is an AXIS M3004-V, a fixed-dome network camera that reached end of support on 31 August 2021, running the last firmware released for the model (5.51.7.6), identified from the rating label on the unit itself (Figure~\ref{fig:ta_device_photo}). The device was commissioned on an isolated laboratory network consisting of a single laptop connected to the camera through a \ac{PoE} injector, with no switch, router or Internet uplink, so that neither DHCP nor DNS services were available during testing; this matches control C03 (commission on an isolated network before hardening) and avoided any effect on a production network, in line with the scope defined in Section~\ref{sec:scope}. Two tools were used throughout: Wireshark, to capture and inspect traffic at the packet level, and Nmap, to enumerate open ports and services from outside the device. Both are the most common tools in the studies reviewed (Section~\ref{sec:slr_rq4}), which keeps the method comparable with current practice. Packet captures were additionally processed with a Python script using Scapy, to search programmatically for clear-text protocol markers and to extract application-layer content, where this gave more reliable results than manual inspection. Figure~\ref{fig:ta_live_view} shows the device mounted and operational during testing, streaming its live view over the laboratory network.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.4\textwidth]{figures/ta_device_photo.webp}
+\caption{Rating label on the underside of the test device, confirming model AXIS M3004-V and serial number ACCC8E35C82D.}\label{fig:ta_device_photo}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/ta_live_view.webp}
+\caption{The device mounted and operational, streaming its default Motion JPEG live view during testing.}\label{fig:ta_live_view}
+\end{figure}
 
 The device was returned to a known, factory-default state with a full hardware reset (power-off, press-and-hold the reset button, reconnect power while holding, release after the amber indicator flash, wait for a steady green status light) before the baseline assessment, so that the findings in Section~\ref{sec:ta_baseline} reflect the device's default configuration rather than any prior use. All subsequent work in this chapter was carried out from that known baseline onward.
+
+The identity of the test device was confirmed directly from its own management interface, which reported firmware version 5.51.7.6 and a \ac{MAC} address matching the unit's rating label (Figure~\ref{fig:ta_device_about}). The absence of \ac{DHCP} on the isolated segment, assumed above, was verified at the packet level rather than only by the network's physical topology: the camera was observed repeatedly broadcasting unanswered \ac{DHCP} Discover requests (Figure~\ref{fig:ta_dhcp_discover}), consistent with no DHCP server being reachable and with the device falling back to its link-local, \ac{AVHS}-assisted addressing behaviour described in Section~\ref{sec:ta_baseline_scan}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/ta_device_about.png}
+\caption{Device identification from the management interface: firmware version 5.51.7.6 and MAC address \texttt{AC:CC:8E:35:C8:2D}.}\label{fig:ta_device_about}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/ta_dhcp_discover.png}
+\caption{Packet capture showing the camera's repeated, unanswered DHCP Discover broadcasts on the isolated test segment.}\label{fig:ta_dhcp_discover}
+\end{figure}
 
 \section{Baseline Assessment}\label{sec:ta_baseline}
 
@@ -34,7 +60,21 @@ An initial port scan (\texttt{nmap -p- -sV -sC}) and a UDP scan of the discovery
 \end{tabular}
 \end{table}
 
-In the device's web interface, \ac{AVHS} (the vendor's cloud-hosting integration) was found enabled by default, with ``One-click enabled'' selected (Figure~\ref{fig:ta_avhs_default}); this is the exposure that threat T16/T17 describe. HTTPS was not enabled, and the password type allowed both encrypted and unencrypted authentication.
+Figures~\ref{fig:ta_nmap_tcp_baseline} and~\ref{fig:ta_nmap_udp_baseline} show the raw output of the two scans underlying Table~\ref{tab:ta_baseline_ports}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/ta_nmap_tcp_baseline.png}
+\caption{Baseline TCP scan: FTP, HTTP, RTSP and UPnP open on the factory-default device.}\label{fig:ta_nmap_tcp_baseline}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/ta_nmap_udp_baseline.png}
+\caption{Baseline UDP scan: SNMP closed, UPnP/SSDP open, WS-Discovery and mDNS ambiguous (open{\textbar}filtered).}\label{fig:ta_nmap_udp_baseline}
+\end{figure}
+
+In the device's web interface, \ac{AVHS} (the vendor's cloud-hosting integration) was found enabled by default, with ``One-click enabled'' selected (Figure~\ref{fig:ta_avhs_default}); this is the exposure that threat T16/T17 describe. HTTPS was not enabled, and the password type allowed both encrypted and unencrypted authentication (Figure~\ref{fig:ta_https_baseline}).
 
 \begin{figure}[htbp]
 \centering
@@ -42,9 +82,51 @@ In the device's web interface, \ac{AVHS} (the vendor's cloud-hosting integration
 \caption{Basic TCP/IP settings on the factory-default device: AVHS enabled by default.}\label{fig:ta_avhs_default}
 \end{figure}
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\textwidth]{figures/ta_https_baseline.png}
+\caption{HTTPS Settings at baseline: no certificate installed, and the Administrator, Operator and Viewer roles all set to plain HTTP.}\label{fig:ta_https_baseline}
+\end{figure}
+
+The \ac{FTP} server and the \ac{RTSP} server were likewise found enabled by default in the Advanced TCP/IP settings (Figure~\ref{fig:ta_ftp_rtsp_baseline}), matching the open \ac{FTP} port already identified in Table~\ref{tab:ta_baseline_ports} and informing the C06 hardening action of Section~\ref{sec:ta_hardening}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\textwidth]{figures/ta_ftp_rtsp_baseline.png}
+\caption{Advanced TCP/IP settings at baseline, showing the FTP server and the RTSP server both enabled by default.}\label{fig:ta_ftp_rtsp_baseline}
+\end{figure}
+
+\ac{UPnP} and Bonjour were found enabled by default as well, each advertising the device on the local network under the friendly name \texttt{AXIS M3004 - ACCC8E35C82D} (Figures~\ref{fig:ta_upnp_baseline} and~\ref{fig:ta_bonjour_baseline}); together with \ac{AVHS}, these are the three default-enabled discovery/cloud-hosting mechanisms disabled by the C06 hardening action of Section~\ref{sec:ta_hardening}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/ta_upnp_baseline.png}
+\caption{UPnP Settings at baseline: enabled by default, advertising the device's friendly name on the local network.}\label{fig:ta_upnp_baseline}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/ta_bonjour_baseline.png}
+\caption{Bonjour Settings at baseline: enabled by default, advertising the same friendly name over mDNS.}\label{fig:ta_bonjour_baseline}
+\end{figure}
+
+A minor, lower-severity finding from the same reconnaissance pass is noted for completeness: the device's web root serves a \texttt{robots.txt} file disallowing all crawling (Figure~\ref{fig:ta_robots_txt}). This confirms the presence of a conventional web server component but discloses no sensitive path or functionality beyond what the port scan already revealed, so it is recorded as an observation rather than mapped to a threat.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.4\textwidth]{figures/ta_robots_txt.png}
+\caption{The device's \texttt{robots.txt}, disallowing all crawling of the web interface.}\label{fig:ta_robots_txt}
+\end{figure}
+
 \subsection{Traffic Captured During Default Operation}\label{sec:ta_baseline_traffic}
 
-A capture of a login and a live-view session against the factory-default device (45\,619 packets, 31~seconds) showed a single long-lived \ac{HTTP} connection carrying the \texttt{/mjpg/video.mjpg} \ac{MJPEG} stream (43.3~MB). The login itself used \ac{HTTP} Digest authentication (\texttt{username="root"}, realm tied to the device's serial number), which keeps the password itself out of the capture but exposes a per-request cryptographic proof over an otherwise unencrypted connection -- consistent with threat T03. Every other byte of the connection, including the full video stream, was transmitted in clear text. Figure~\ref{fig:ta_digest_capture} shows the filtered Digest authentication exchange.
+A capture of a login and a live-view session against the factory-default device (45\,619 packets, 31~seconds) showed a single long-lived \ac{HTTP} connection carrying the \texttt{/mjpg/video.mjpg} \ac{MJPEG} stream (43.3~MB), with every request and response -- including routine interface traffic such as the language-selection resources shown in Figure~\ref{fig:ta_http_session_baseline} -- visible in clear text at the packet level. The login itself used \ac{HTTP} Digest authentication (\texttt{username="root"}, realm tied to the device's serial number), which keeps the password itself out of the capture but exposes a per-request cryptographic proof over an otherwise unencrypted connection -- consistent with threat T03. Every other byte of the connection, including the full video stream, was transmitted in clear text. Figure~\ref{fig:ta_digest_capture} shows the filtered Digest authentication exchange.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/ta_http_session_baseline.png}
+\caption{Unencrypted HTTP session traffic captured during normal browsing of the management interface, with every request visible in clear text.}\label{fig:ta_http_session_baseline}
+\end{figure}
 
 \begin{figure}[htbp]
 \centering
@@ -60,7 +142,29 @@ To make the consequence of this concrete rather than theoretical, a complete \ac
 \caption{A single video frame reconstructed from the unencrypted \ac{MJPEG} stream, demonstrating threat T13.}\label{fig:ta_jpeg_frame}
 \end{figure}
 
-Threat T07 (default SNMP community strings) could not be confirmed on this unit: SNMP responded as closed in both the baseline and the post-hardening scan, which contradicts the vendor manual's description of the service as present and indicates it is already disabled in this firmware build by default. This is recorded as a finding in its own right: the checklist should still require verifying this on site, since it is a configuration default that could change between firmware versions, rather than assuming it from this result.
+Threat T07 (default SNMP community strings) could not be confirmed on this unit: SNMP responded as closed in both the baseline and the post-hardening scan, which contradicts the vendor manual's description of the service as present and indicates it is already disabled in this firmware build by default. The SNMP settings page confirms this: both SNMP v1/v2c and SNMP v3 are unchecked at baseline, with only the default \texttt{public}/\texttt{write} community strings present as inert, unused values (Figure~\ref{fig:ta_snmp_baseline}). This is recorded as a finding in its own right: the checklist should still require verifying this on site, since it is a configuration default that could change between firmware versions, rather than assuming it from this result.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/ta_snmp_baseline.png}
+\caption{SNMP Settings at baseline: SNMP v1/v2c and v3 both disabled, with the default community strings present but inactive.}\label{fig:ta_snmp_baseline}
+\end{figure}
+
+On this firmware build, the web interface does not allow any session to proceed until a \texttt{root} password is set: the first request to the management interface after a factory reset is redirected to a forced password-creation page (Figure~\ref{fig:ta_forced_password}) rather than to a login prompt with an inert default credential already in place. This narrows, without eliminating, the practical window for threat T01: an installer who is in a hurry can still satisfy this prompt with a short or predictable password, which is the behaviour C04's guidance is written to prevent, but there is no standing factory-default password an attacker can simply look up and use unmodified on this firmware version.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.45\textwidth]{figures/ta_forced_password.png}
+\caption{Forced root-password creation page shown on first access after a factory reset.}\label{fig:ta_forced_password}
+\end{figure}
+
+A packet capture of this forced password-creation step showed it submitted in clear text: the \ac{HTTP} \texttt{POST} to \texttt{/pwdroot/pwdRoot.shtml}, and the subsequent \texttt{GET} to \texttt{/axis-cgi/pwdroot/pwdroot.cgi}, both carry the newly chosen password as a plain, unencrypted URL parameter (Figure~\ref{fig:ta_password_cleartext}). This means the very first credential the device ever holds is exposed to anyone observing the network path during commissioning, before \ac{HTTPS} is enabled by control C05 -- the same clear-text exposure described by threats T02/T03, applied here to the installer's own first password rather than to a later login.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/ta_password_cleartext.png}
+\caption{Packet capture of the forced password-creation request, showing the new root password transmitted in clear text over HTTP.}\label{fig:ta_password_cleartext}
+\end{figure}
 
 \section{Hardening Actions Applied}\label{sec:ta_hardening}
 
@@ -86,15 +190,63 @@ Set the device clock to synchronise with the commissioning host, given the absen
 \end{tabular}
 \end{table}
 
+Figure~\ref{fig:ta_viewer_account} shows the separate, Viewer-role account created for day-to-day use, confirming the C04 action was applied as described rather than only left at the single hardened \texttt{root} account.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.45\textwidth]{figures/ta_viewer_account.png}
+\caption{Creation of a separate, Viewer-role account for day-to-day use, with no PTZ control.}\label{fig:ta_viewer_account}
+\end{figure}
+
 Two of these steps are worth describing in more detail because they surfaced issues that were not visible from configuration alone.
 
-\paragraph{Verifying that logging is not just configured, but working.} Control C13 requires logging to be enabled and tested, not only switched on. An event rule was configured to send an \ac{HTTP} notification to a listener on the technician's own host whenever the tampering detector or the live-view-access detector fired. The first attempts failed silently: the device reported a generic connection error that textually suggested a \ac{DNS} problem, although the target was a literal IP address. A packet capture of the failed attempt showed the camera retransmitting unanswered \ac{TCP} SYN segments to the listener, which excluded \ac{DNS} and identified the real cause as the host firewall silently dropping the inbound connection on an unclassified network profile. Once a scoped inbound firewall rule was added for the test listener's port, both the tampering and the live-view-access rules produced a verifiable notification carrying a correct timestamp, confirming the full chain from detector to logged event. This is recorded as a methodological finding in Section~\ref{sec:ta_limitations}, since the same gap -- a nominally configured control that does not actually function until checked end to end -- is exactly what the literature review found to be rare in the studies surveyed (Section~\ref{sec:slr_discussion}, gap~4).
+\paragraph{Verifying that logging is not just configured, but working.} Control C13 requires logging to be enabled and tested, not only switched on. An event rule was configured to send an \ac{HTTP} notification to a listener on the technician's own host whenever the tampering detector or the live-view-access detector fired. The first attempts failed silently: the device reported a generic connection error that textually suggested a \ac{DNS} problem, although the target was a literal IP address (Figure~\ref{fig:ta_firewall_error}).
 
-\paragraph{Time synchronisation on an isolated network.} The device was initially left on its default time mode, ``synchronise with \ac{NTP} server'', with no server configured; because the laboratory segment has no \ac{DHCP} or \ac{NTP} service, the clock was found to have drifted by approximately two hours from real time when checked during verification (Section~\ref{sec:ta_verification}). The time mode was changed to ``synchronise with commissioning host'', which is the appropriate choice for an isolated test network and is noted as a condition to revisit with the customer's own \ac{NTP} server at a real deployment.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.45\textwidth]{figures/ta_firewall_error.png}
+\caption{The device's generic upload-failure error, which misleadingly suggested a DNS problem rather than a firewall drop.}\label{fig:ta_firewall_error}
+\end{figure}
+
+A packet capture of the failed attempt showed the camera retransmitting unanswered \ac{TCP} SYN segments to the listener with no SYN-ACK in response (Figure~\ref{fig:ta_syn_retrans}), which excluded \ac{DNS} and identified the real cause as the host firewall silently dropping the inbound connection on an unclassified network profile.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/ta_syn_retrans.png}
+\caption{Packet-level evidence of the silent drop: repeated unanswered TCP SYN retransmissions from the camera to the listener's port.}\label{fig:ta_syn_retrans}
+\end{figure}
+
+Once a scoped inbound firewall rule was added for the test listener's port (Figure~\ref{fig:ta_firewall_fix}), both the tampering and the live-view-access rules produced a verifiable notification carrying a correct timestamp, confirming the full chain from detector to logged event (Figure~\ref{fig:ta_tamper_verified}). This is recorded as a methodological finding in Section~\ref{sec:ta_limitations}, since the same gap -- a nominally configured control that does not actually function until checked end to end -- is exactly what the literature review found to be rare in the studies surveyed (Section~\ref{sec:slr_discussion}, gap~4).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/ta_firewall_fix.png}
+\caption{The scoped inbound firewall rule added for the test listener's port, confirmed as parsed and enabled.}\label{fig:ta_firewall_fix}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/ta_tamper_verified.png}
+\caption{Verified end-to-end notification: the listener logs a timestamped tampering event after the lens is covered.}\label{fig:ta_tamper_verified}
+\end{figure}
+
+\paragraph{Time synchronisation on an isolated network.} The device was initially left on its default time mode, ``synchronise with \ac{NTP} server'', with no server configured; because the laboratory segment has no \ac{DHCP} or \ac{NTP} service, the clock was found to have drifted by approximately two hours from real time when checked during verification (Section~\ref{sec:ta_verification}), as shown in Figure~\ref{fig:ta_clock_drift}. The time mode was changed to ``synchronise with commissioning host'', which is the appropriate choice for an isolated test network and is noted as a condition to revisit with the customer's own \ac{NTP} server at a real deployment.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/ta_clock_drift.png}
+\caption{Date and Time settings showing the device left on ``synchronise with NTP server'' with no server configured, and the resulting clock drift.}\label{fig:ta_clock_drift}
+\end{figure}
 
 \section{Post-Hardening Verification}\label{sec:ta_verification}
 
-Every applied control was re-tested rather than assumed to work, following the checklist's verification phase. Table~\ref{tab:ta_verification} summarises the result of each test.
+Every applied control was re-tested rather than assumed to work, following the checklist's verification phase. A repeat \ac{TCP} scan against the hardened device (Figure~\ref{fig:ta_nmap_posthardening}) shows the \ac{FTP} service closed and \ac{HTTPS} open and serving the self-signed certificate created during hardening, in place of the plain-\ac{HTTP}-only baseline of Section~\ref{sec:ta_baseline_scan}. Table~\ref{tab:ta_verification} summarises the result of each test.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/ta_nmap_posthardening.png}
+\caption{Post-hardening TCP scan: FTP closed, HTTPS open with the self-signed certificate, confirming controls C05 and C06.}\label{fig:ta_nmap_posthardening}
+\end{figure}
 
 \begin{table}[htbp]
 \centering
@@ -117,6 +269,14 @@ Clock synchronisation & After correcting the time mode, the device clock matched
 \bottomrule
 \end{tabular}
 \end{table}
+
+The ``no \ac{ONVIF} user account is provisioned'' mitigation in Table~\ref{tab:ta_verification} is confirmed directly: the ONVIF Users list is empty, both at baseline and after hardening (Figure~\ref{fig:ta_onvif_users_empty}), which is the condition that keeps the residual WS-Discovery/mDNS exposure from being exploitable without separately provisioned ONVIF credentials.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/ta_onvif_users_empty.png}
+\caption{The ONVIF Users list, empty both at baseline and after hardening: no ONVIF account is provisioned on this device.}\label{fig:ta_onvif_users_empty}
+\end{figure}
 
 The account-lockout gap deserves comment because the device offers no configuration option to change it: there is no setting, on this firmware, that introduces a delay or a lockout after repeated failed logins. This is treated as a residual risk rather than an open item, mitigated by the other controls already applied: a strong, randomly generated password (C04) makes online brute-forcing computationally impractical even without a lockout, and the IP address filter (C08) limits who can attempt a login at all. The checklist records this combination explicitly rather than treating the absence of lockout as solved.
 
