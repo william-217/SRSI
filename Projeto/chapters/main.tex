@@ -1,0 +1,125 @@
+\PassOptionsToPackage{expansion=false}{microtype}
+\documentclass{dissertation}
+%\documentclass[ibs]{dissertation}
+%\documentclass[pt]{dissertation}
+
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+
+% Shared column type used by the wrapped-text tables in chapters/threat_modelling.tex
+% and chapters/standards.tex.
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% References File(s)
+\addbibresource{references.bib}
+
+% Change these values if the titles in your list of figures/tables intersect with the index numbers.
+% =====================================================================
+\lofskip{6pc} % Space between Figure index and title in  List of Figures
+\lotskip{6pc} % Space between Table index and title in the List of Tables
+% =====================================================================
+
+% =====================================================================
+%                               INFORMATION
+% =====================================================================
+
+% Title of the Work
+\title{Secure Installation and Maintenance Baseline for IP Cameras and Access Control: A Checklist for Small Security Installers}
+
+% Authors (Full Name, Student Number)
+\author{Guilherme Lopes Martins Sardinha (92848), André Neves Matias (122686), Leonor Vilanova de Aguiar Feliciano (123573)}
+
+% Program (Name of Degree)
+\program{Master in Computer Engineering}
+
+% Department(s)
+\department{Network and Information Systems Security}
+
+% Supervisors (Teacher)
+\supervisor
+{Ph.D. Professor Valderi Leithardt, Assistant Professor with Habilitation}
+{Iscte - Instituto Universitário de Lisboa}
+
+% Submission Date (Month, Year)
+\date{November}{2026}
+
+% Acronyms
+\acronyms{
+    \acro{API}{Application Programming Interface}
+    \acro{CCTV}{Closed-Circuit Television}
+    \acro{CSF}{Cybersecurity Framework}
+    \acro{CVE}{Common Vulnerabilities and Exposures}
+    \acro{CVSS}{Common Vulnerability Scoring System}
+    \acro{DoS}{Denial of Service}
+    \acro{ENISA}{European Union Agency for Cybersecurity}
+    \acro{ETSI}{European Telecommunications Standards Institute}
+    \acro{GDPR}{General Data Protection Regulation}
+    \acro{HTTP}{Hypertext Transfer Protocol}
+    \acro{IEC}{International Electrotechnical Commission}
+    \acro{IoT}{Internet of Things}
+    \acro{IP}{Internet Protocol}
+    \acro{JSON}{JavaScript Object Notation}
+    \acro{MFA}{Multi-Factor Authentication}
+    \acro{MITM}{Man-in-the-Middle}
+    \acro{MQTT}{Message Queuing Telemetry Transport}
+    \acro{NIS2}{Network and Information Security Directive 2}
+    \acro{NIST}{National Institute of Standards and Technology}
+    \acro{ONVIF}{Open Network Video Interface Forum}
+    \acro{OWASP}{Open Worldwide Application Security Project}
+    \acro{PICOC}{Population, Intervention, Comparison, Outcome and Context}
+    \acro{PoE}{Power over Ethernet}
+    \acro{PRISMA}{Preferred Reporting Items for Systematic Reviews and Meta-Analyses}
+    \acro{RBAC}{Role-Based Access Control}
+    \acro{RJ45}{Registered Jack 45}
+    \acro{RPC}{Remote Procedure Call}
+    \acro{RS}{Recommended Standard}
+    \acro{RSA}{Rivest--Shamir--Adleman}
+    \acro{RTSP}{Real Time Streaming Protocol}
+    \acro{SLR}{Systematic Literature Review}
+    \acro{STRIDE}{Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege}
+    \acro{TLS}{Transport Layer Security}
+    \acro{UPnP}{Universal Plug and Play}
+    \acro{VLAN}{Virtual Local Area Network}
+    \acro{VPN}{Virtual Private Network}
+}
+% =====================================================================
+
+
+
+
+% =====================================================================
+%                           ABSTRACT
+% =====================================================================
+% Abstract, in English
+\begin{abstract}
+Networked IP cameras and access control equipment are often installed and maintained with weak security practices, such as default credentials, flat networks, unpatched firmware and insecure remote access, which can turn the systems meant to protect a building into an entry point for attackers. Small security installers, who carry out much of this work, have little guidance that translates broad standards into concrete on-site steps, while the NIS2 Directive raises the security expectations placed on suppliers. This project, carried out with a small Portuguese security installation and maintenance company, aims to produce an evidence-based checklist for the secure installation and maintenance of this equipment. This document presents the motivation and approach of the project, the state of the art obtained through a systematic literature review of IEEE Xplore and Scopus restricted to publications after 2024, a STRIDE threat model and a comparison of relevant standards and controls, a case study in which the resulting controls are applied to and verified on a real IP camera, and a second, exploratory case study on an electronic access control system. Of the 107 records retrieved in the review, 10 studies were included; all of them address IP cameras and none addresses electronic access control. The studies agree on a set of basic measures -- removing default credentials, limiting exposed services, segmenting the network, using a VPN for remote access, keeping firmware up to date and monitoring -- but only one gives guidance an installer can apply directly, their effectiveness is seldom measured, and standards are rarely translated into the steps a technician performs. The camera case study confirms five of the modelled threats on a real device and shows that every applied control can and should be re-tested rather than assumed to work. The access control case study, carried out on a separate two-door controller and card reader, finds a device that corrects two of the camera's weakest points -- it enforces an account lockout and encrypts both login credentials and configuration traffic -- while still exposing its session cookie and its live event stream in clear text, confirming that a device can protect part of its traffic while leaving a different part exposed. These findings feed the checklist that is the final deliverable of the project.
+
+\keyword{IP cameras}
+\keyword{Access control}
+\keyword{Secure installation}
+\keyword{Checklist}
+\keyword{NIS2}
+\keyword{Systematic literature review}
+\end{abstract}
+% =====================================================================
+
+
+
+
+% =====================================================================
+%                               MAIN BODY
+% =====================================================================
+\begin{document}
+
+\input{chapters/introduction}
+\input{chapters/literature_review}
+\input{chapters/threat_modelling}
+\input{chapters/standards}
+\input{chapters/traffic_analysis}
+\input{chapters/access_control}
+
+\end{document}
+% =====================================================================
